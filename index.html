@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Planet Guardians — Living Earth Conservation Campaign</title>
-  <meta name="description" content="Lead a connected global conservation story across 6 biomes, answer interactive dispatches from eco-charities, track real-time planetary health, and explore real-world science." />
+  <meta name="description" content="Lead a connected global conservation story across 8 biomes on every continent, answer interactive dispatches from eco-charities, track real-time planetary health, and explore real-world science." />
   <meta name="theme-color" content="#0b1824" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -1035,7 +1035,7 @@
           <div class="pg-planet-feed">
             <div class="pg-feed-item">
               <span class="pg-live-badge" id="liveBadge">LIVE PULSE</span>
-              <span id="liveTickerText">Earth’s 6 key biomes are linked — restoring one strengthens the entire planetary network.</span>
+              <span id="liveTickerText">Earth’s 8 key biomes across every continent are linked — restoring one strengthens the entire planetary network.</span>
             </div>
             <span id="communityTrustPill" style="font-size:0.76rem;font-weight:800;color:var(--accent);white-space:nowrap;">🤝 Partner Trust: 100%</span>
           </div>
@@ -1120,6 +1120,7 @@
                 <text x="12" y="86">66.5°N ARCTIC CIRCLE</text>
                 <text x="12" y="276">0° EQUATOR</text>
                 <text x="12" y="371">23.5°S TROPIC OF CAPRICORN</text>
+                <text x="12" y="456">66.5°S ANTARCTIC CIRCLE</text>
               </g>
 
               <!-- Arctic Sea Ice -->
@@ -1158,6 +1159,10 @@
               <path d="M774 342 C812 334, 850 348, 864 378 C846 392, 814 394, 792 380 Z" fill="#528f56" opacity="0.65"/>
               <path class="map-land" d="M902 426 L916 416 L922 436 L906 454 L896 446 Z" fill="url(#landRealistic)"/>
               <path d="M862 324 Q888 338 892 366" stroke="#f07e6c" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 9"/>
+
+              <!-- Antarctica Ice Shelf & Peninsula -->
+              <path class="map-ice" d="M168 538 C196 516, 232 506, 256 490 C268 482, 286 482, 294 494 C312 508, 358 504, 412 496 C476 488, 554 490, 622 498 C684 504, 756 508, 822 522 L836 540 L158 540 Z" fill="url(#iceRealistic)" filter="url(#continentShadow)"/>
+              <path d="M292 506 C384 502, 512 498, 660 510" stroke="#7dd3fc" stroke-opacity="0.38" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="6 7"/>
 
               <!-- Interconnected Biosphere Network Arcs (light up as biomes recover!) -->
               <g id="mapNetworkLayer"></g>
@@ -1391,8 +1396,8 @@
     <div class="pg-modal wide">
       <div class="pg-modal-header">
         <div>
-          <h2>📖 Planet Field Guide (18 Species & Systems)</h2>
-          <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-muted);">Complete conservation missions across all 6 global biomes to unlock every profile.</p>
+          <h2>📖 Planet Field Guide (24 Species & Systems)</h2>
+          <p style="margin:4px 0 0;font-size:0.84rem;color:var(--ink-muted);">Complete conservation missions across all 8 global biomes to unlock every profile.</p>
         </div>
         <button class="btn btn-soft btn-icon" data-close="guideModal" aria-label="Close">✕</button>
       </div>
@@ -2021,6 +2026,182 @@
             { emoji: '🐟', name: 'Atlantic Salmon', fact: 'Swims hundreds of kilometers upstream to spawn — rebounding rapidly when dams add ladders or are removed.' },
             { emoji: '🐝', name: 'Native Bumblebee', fact: 'Urban pollinator gardens and green roofs act as stepping-stones helping wild bees thrive in cities.' }
           ]
+        },
+        {
+          id: 'beaver',
+          chapter: 7,
+          chapterName: 'Chapter 7: North America’s Living Firebreaks',
+          title: 'Beaver Wetlands & Wildfire Shield',
+          explorerTitle: 'Beaver Dam Firebreak',
+          region: 'Western Rockies & Pacific Northwest, North America',
+          coords: '44.6°N, 110.5°W',
+          biomeLabel: 'Mountain Watershed',
+          explorerBiome: '🦫 Beaver Wetland Biome',
+          badgeBg: 'rgba(217, 119, 6, 0.22)', badgeColor: '#fbbf24',
+          explorerBadgeBg: '#fef3c7', explorerBadgeColor: '#92400e',
+          pinColor: '#f59e0b', mapX: 162, mapY: 154, icon: '🦫',
+          explorerDesc: 'Team up with busy beavers to build cozy creek dams, grow cool green wetlands, and fizzle out drifting wildfire sparks!',
+          fieldOpsDesc: 'Deploy beaver-assisted watershed restoration across parched Rockies streams to recharge groundwater and build natural wetland wildfire barriers.',
+          explorerIntro: 'Hot dry winds are blowing wildfire sparks toward a mountain forest valley! Help friendly beavers build creek dams so water spreads into lush green marshes that stop sparks right in their tracks.',
+          fieldOpsIntro: 'Prolonged western drought has desiccated high-elevation Rockies creeks, turning valley corridors into wildfire tinder. Construct beaver dams and expand emerald wetland ponds to hydrate the floodplain and extinguish windblown embers.',
+          explorerWhy: 'Beavers are nature’s master engineers! Their stick-and-mud dams hold back water like giant sponges, keeping valleys green, cool, and wet — even when wildfires burn all around them!',
+          fieldOpsWhy: 'Satellite studies (Fairfax & Whittle, 2020) show beaver-dammed riparian corridors stay up to 3× greener and resist megafires far better than dam-free creeks, while creating cool summer refugia for trout, frogs, and songbirds.',
+          explorerHow: 'Tap floating willow logs (+10🪵), tap creek dam spots to build a Beaver Dam (12🪵), and tap built dams again (10🪵) to grow a big Lush Wetland Pond that fizzles wildfire sparks!',
+          fieldOpsHow: 'Collect drifting willow timber (+10🪵), construct Beaver Dams (12🪵) at stream nodes, and upgrade them (10🪵) into Lush Wetland Ponds. Hydrated marsh zones extinguish drifting embers before they reach the timberline town!',
+          explorerTip: 'Tap floating logs for 🪵, build Beaver Dams along both creeks, and upgrade them into Lush Green Ponds to fizzle sparks!',
+          fieldOpsTip: 'Hydrology Tip: Upgrading a dam into a Lush Wetland Pond expands its firebreak radius and restores trout & amphibian habitat.',
+          planetRipple: 'North American Rockies creeks recharged! Emerald beaver wetlands extinguished drifting megafire embers, cooled summer streams by 3°C, and sparked a rebound in native trout and frogs!',
+          charity: {
+            org: 'Beaver Believers & Watershed Alliance',
+            sender: 'Dr. Maya Tallbear • Watershed Restoration Biologist',
+            icon: '🦫',
+            rippleHook: 'With cities and mountain valleys rewilding across Europe, dry summer winds are rising across western North America — our Rockies watershed partners need nature’s own firefighters!',
+            explorerMsg: 'Hi Guardian! Dry winds are blowing wildfire sparks down our mountain valley, and our beaver families are ready to help! How should local rangers give them a head start?',
+            fieldOpsMsg: 'Guardian, Beaver Believers & Watershed Alliance has permits to restore two incised Rockies tributary creeks before peak fire season. Choose our field preparation grant:',
+            choices: [
+              {
+                id: 'bev_willow',
+                title: 'Plant Streamside Willow Groves',
+                desc: 'Establish fast-growing native willow & aspen thickets so beavers have abundant dam-building timber.',
+                perkLabel: 'Mission Bonus: +24 Starting Timber 🪵 & Faster Regrowth',
+                response: 'Lush willow saplings are thriving along the upper bank! You’ll start with +24 extra Timber and faster supply!'
+              },
+              {
+                id: 'bev_starter',
+                title: 'Install Beaver Dam Analog (BDA) Posts',
+                desc: 'Place biodegradable wooden starter posts in the upper stream so beavers can immediately finish a wetland pond.',
+                perkLabel: 'Mission Bonus: 1 Lush Wetland Pond Pre-Built on Upper Creek',
+                response: 'Rangers drove wooden BDA posts into the upper creek — the beaver family already built a thriving emerald firebreak pond!'
+              }
+            ]
+          },
+          quiz: {
+            explorer: {
+              question: 'How do beaver dams help protect mountain forests during wildfire season?',
+              options: ['They spread water into wet green marshes that slow down and stop fires', 'They chop down every tree in the forest', 'They blow smoke away with their tails'],
+              correctIndex: 0,
+              explain: 'Spot on! Beaver ponds act like giant living sponges, keeping soil and plants wet so wildfires often burn right around them!'
+            },
+            fieldops: {
+              question: 'What did NASA/satellite remote-sensing studies reveal about beaver-dammed riparian zones during major western US wildfires?',
+              options: ['Beaver-dammed corridors remained roughly 3× more fire-resistant, acting as emerald refuges for wildlife', 'Beaver dams had no measurable effect on soil moisture', 'Beaver ponds increased wildfire spread'],
+              correctIndex: 0,
+              explain: 'Exactly right! Research led by Dr. Emily Fairfax proved beaver wetlands stay lush and fire-resistant, giving fish, birds, and mammals vital survival refuges.'
+            }
+          },
+          explorerAction: 'Save water at home, never litter near creeks or parks, and learn about the native animals living in your local watershed!',
+          fieldOpsAction: 'Support watershed trusts using Beaver Dam Analogs (BDAs), practice wildfire-safe outdoor habits, and back stream-corridor conservation in North America.',
+          realWorld: {
+            location: 'Rocky Mountains, Pacific Northwest & Western North American Watersheds',
+            stats: [
+              { num: '3×', lbl: 'Greater wildfire resistance observed in beaver-dammed riparian corridors vs. dam-free streams' },
+              { num: '10M+', lbl: 'Beavers once engineered North American waterways; community reintroduction is steadily reviving lost wetlands' },
+              { num: '3°C+', lbl: 'Cooling effect deep beaver ponds provide to summer streams, saving endangered salmon & trout' }
+            ],
+            crisisExplorer: 'Long ago, millions of beavers were trapped out of North American creeks. Without their dams, streams rushed away too fast, drying out lush green meadows and making forests much easier for wildfires to burn.',
+            crisisFieldOps: 'Centuries of fur trapping and channelized agriculture drained vast North American riparian wetlands. Combined with hotter, drier western summers, desiccated stream valleys have lost natural drought storage and fire resilience.',
+            solutions: 'Ranchers, Indigenous tribes, and watershed scientists across the US and Canada are partnering with beavers! Using low-tech Beaver Dam Analogs (BDAs) and humane coexistence flow devices, communities are re-wetting parched valleys, recharging aquifers, and creating living green firebreaks.',
+            actionsExplorer: 'Explore a local pond or creek with a grown-up to spot frogs, dragonflies, or beaver chew marks, and always pack out trash.',
+            actionsFieldOps: 'Follow Western watershed restoration groups, volunteer for streamside willow planting days, and support coexistence tools (like pond levelers) that help landowners live peacefully with beavers.',
+            links: [
+              { title: 'Beavers: Wetlands & Wildlife', desc: 'Educational guides on beaver ecology, coexistence tools, and wetland restoration.', url: 'https://www.beaversww.org/' },
+              { title: 'American Rivers — Watershed Restoration', desc: 'Protecting healthy rivers, floodplains, and beaver-assisted stream recovery.', url: 'https://www.americanrivers.org/' },
+              { title: 'NIDIS / NOAA Drought & Wildfire Science', desc: 'Real-time North American drought, watershed, and wildfire resilience data.', url: 'https://www.drought.gov/' }
+            ]
+          },
+          guideCards: [
+            { emoji: '🦫', name: 'North American Beaver', fact: 'Keystone ecosystem engineer whose dams store millions of liters of water and create living green wildfire barriers.' },
+            { emoji: '🐟', name: 'Cutthroat Trout', fact: 'Relies on deep, cold, shaded beaver ponds to survive scorching summer droughts across western mountain streams.' },
+            { emoji: '🐸', name: 'Columbia Spotted Frog', fact: 'Depends on calm, sun-warmed beaver marshes and emergent wetlands for breeding and insect foraging.' }
+          ]
+        },
+        {
+          id: 'antarctica',
+          chapter: 8,
+          chapterName: 'Chapter 8: Guardians of the Southern Ocean',
+          title: 'Southern Ocean Krill Sanctuary',
+          explorerTitle: 'Penguin & Krill Rescue',
+          region: 'Antarctic Peninsula & Southern Ocean',
+          coords: '64.8°S, 64.0°W',
+          biomeLabel: 'Antarctic Marine Sanctuary',
+          explorerBiome: '🐧 Antarctica Biome',
+          badgeBg: 'rgba(6, 182, 212, 0.22)', badgeColor: '#22d3ee',
+          explorerBadgeBg: '#cffafe', explorerBadgeColor: '#155e75',
+          pinColor: '#06b6d4', mapX: 486, mapY: 482, icon: '🐧',
+          explorerDesc: 'Place glowing sanctuary buoys around Antarctic krill swarms so Emperor penguins and blue whales can feast safely!',
+          fieldOpsDesc: 'Establish Southern Ocean Marine Protected Areas (MPAs) to shield keystone Antarctic krill swarms, nourish penguin colonies, and power the whale carbon pump.',
+          explorerIntro: 'Welcome to the icy bottom of the world! Giant fishing boats are closing in on tiny glowing krill that Emperor penguins and blue whales need for dinner. Drop glowing sanctuary buoys to protect them!',
+          fieldOpsIntro: 'Concentrated industrial krill trawling near the Antarctic Peninsula threatens the entire Southern Ocean food web. Deploy MPA Sanctuary Buoys around dense krill swarms, redirect trawlers, and fuel whale-driven phytoplankton carbon blooms.',
+          explorerWhy: 'Antarctic krill are tiny shrimp-like heroes that feed almost every animal in Antarctica — penguins, seals, and giant blue whales! And when whales swim and feed, they help ocean plants soak up huge amounts of carbon!',
+          fieldOpsWhy: 'The Southern Ocean absorbs roughly 40% of human-emitted CO₂ taken up by global oceans. Protecting Antarctic krill inside CCAMLR Marine Protected Areas safeguards Emperor penguins and powers the "whale pump" iron-fertilization carbon cycle.',
+          explorerHow: 'Tap near pink krill swarms to drop glowing Sanctuary Buoys (up to 4 active), tap gray trawler boats to steer them safely away, and tap green sparkle blooms (+Carbon) as penguins & whales feast!',
+          fieldOpsHow: 'Deploy MPA Sanctuary Buoys (max 4; oldest moves when placing a 5th) around pink Krill Swarms, click approaching Industrial Trawlers to redirect them, and harvest emerald Whale Pump Phytoplankton Blooms to hit 100% Sanctuary Balance!',
+          explorerTip: 'Drop glowing buoys over pink krill swarms, tap gray trawlers to shoo them away, and watch penguins & whales celebrate!',
+          fieldOpsTip: 'Food-Web Synergy: Protected krill swarms attract feeding Emperor penguins and trigger iron-rich Whale Pump carbon blooms.',
+          planetRipple: 'A 4.2M km² Southern Ocean Marine Protected Area is live! Antarctic krill swarms are thriving, Emperor penguin chicks are well-fed, and whale-driven phytoplankton blooms are pulling down gigatons of ocean carbon!',
+          charity: {
+            org: 'Antarctic & Southern Ocean Coalition',
+            sender: 'Dr. Elena Morales • Polar Marine Ecologist',
+            icon: '🐧',
+            rippleHook: 'You’ve restored reefs, forests, Arctic ice, savannas, mangroves, cities, and Rockies watersheds — now complete the global circle at Earth’s final frontier: Antarctica!',
+            explorerMsg: 'Greetings from the Antarctic Peninsula, Guardian! Emperor penguin parents are diving for krill to feed their chicks, and whales are arriving too. What gear should our research ship deploy first?',
+            fieldOpsMsg: 'Guardian, Antarctic & Southern Ocean Coalition (ASOC) is patrolling the Western Antarctic Peninsula before winter pack ice forms. Select our mission support upgrade:',
+            choices: [
+              {
+                id: 'ant_buoy',
+                title: 'Pre-Deploy Smart MPA Sanctuary Buoys',
+                desc: 'Drop 2 solar-powered no-take zone buoys immediately with wider automated krill-shield coverage.',
+                perkLabel: 'Mission Bonus: 2 Starting Buoys & +20% Wider Sanctuary Radius',
+                response: 'Two glowing MPA buoys are already broadcasting around the krill swarms with extra-wide protection rings!'
+              },
+              {
+                id: 'ant_sonar',
+                title: 'Activate Whale-Safe Acoustic Beacons',
+                desc: 'Guide blue whales smoothly to protected krill corridors while alerting trawlers early to slow down.',
+                perkLabel: 'Mission Bonus: Faster Whale Pump Blooms & Slower Trawlers',
+                response: 'Whale-safe beacons are active! Blue whales are cruising straight to the sanctuary and trawlers are slowing down.'
+              }
+            ]
+          },
+          quiz: {
+            explorer: {
+              question: 'Why are tiny Antarctic krill so important to penguins and blue whales?',
+              options: ['Krill are the main food that fuels almost the entire Antarctic ocean food web', 'Krill build icebergs out of snow', 'Penguins ride on krill like surfboards'],
+              correctIndex: 0,
+              explain: 'Yes!! Even though krill are tiny, billions of them feed Emperor penguins, seals, seabirds, and the biggest whales on Earth!'
+            },
+            fieldops: {
+              question: 'What is the Southern Ocean "whale pump" effect?',
+              options: ['Whales eat deep krill and release iron-rich nutrients at the surface, sparking carbon-absorbing phytoplankton blooms', 'Whales pump warm water into glaciers', 'Whales push icebergs north'],
+              correctIndex: 0,
+              explain: 'Brilliant! Great whales recycle scarce iron into sunlit surface waters, fertilizing huge phytoplankton blooms that draw down atmospheric CO₂.'
+            }
+          },
+          explorerAction: 'Look for certified sustainable seafood labels with your family and share one cool fact about Emperor penguins or Antarctic krill!',
+          fieldOpsAction: 'Support the campaign for new CCAMLR Southern Ocean Marine Protected Areas (East Antarctica, Weddell Sea & Antarctic Peninsula) and choose sustainable, krill-free omega-3 alternatives (like algae oil).',
+          realWorld: {
+            location: 'Antarctic Peninsula, Ross Sea & Southern Ocean Marine Protected Areas',
+            stats: [
+              { num: '~40%', lbl: 'Share of all ocean-absorbed human CO₂ drawn down by the cold Southern Ocean' },
+              { num: '500M t', lbl: 'Estimated total biomass of Antarctic krill — one of the largest single-species biomasses on Earth' },
+              { num: '1.55M km²', lbl: 'Size of the Ross Sea Marine Protected Area — the world’s largest ocean sanctuary, inspiring new Antarctic MPAs' }
+            ],
+            crisisExplorer: 'Warming ocean water is shrinking the sea ice where baby krill hide and grow, and big factory fishing boats can scoop up too much krill right where hungry penguins and whales need to eat.',
+            crisisFieldOps: 'Rapid warming along the Western Antarctic Peninsula is reducing winter sea ice vital for larval krill survival, while spatially concentrated industrial krill fleets compete directly with breeding penguins, seals, and recovering whale populations.',
+            solutions: 'In 2016, 25 nations and the EU created the landmark Ross Sea Marine Protected Area — and scientists, youth coalitions, and polar charities are working through CCAMLR to establish three more giant sanctuaries around East Antarctica, the Weddell Sea, and the Antarctic Peninsula!',
+            actionsExplorer: 'Learn how sea ice connects our energy choices at home to penguins at the South Pole, and turn off unused screens & lights.',
+            actionsFieldOps: 'Follow ASOC’s Southern Ocean MPA updates, opt for plant/algae-based omega-3 instead of Antarctic krill oil, and advocate for international high-seas ocean treaties.',
+            links: [
+              { title: 'Antarctic & Southern Ocean Coalition (ASOC)', desc: 'Global alliance working to protect Antarctica’s wildlife and expand Southern Ocean sanctuaries.', url: 'https://www.asoc.org/' },
+              { title: 'British Antarctic Survey — Polar Science', desc: 'Live Antarctic research on Emperor penguins, krill, ice shelves, and climate.', url: 'https://www.bas.ac.uk/' },
+              { title: 'CCAMLR — Marine Protected Areas', desc: 'International commission conserving Antarctic marine life and Southern Ocean ecosystems.', url: 'https://www.ccamlr.org/' }
+            ]
+          },
+          guideCards: [
+            { emoji: '🐧', name: 'Emperor Penguin', fact: 'Dives over 500 meters beneath Antarctic sea ice hunting krill and fish to raise chicks through polar winters.' },
+            { emoji: '🦐', name: 'Antarctic Krill', fact: 'Keystone crustaceans forming swarms visible from space that sustain penguins, seals, seabirds, and great whales.' },
+            { emoji: '🐋', name: 'Antarctic Blue Whale', fact: 'Earth’s largest animal — its iron-rich "whale pump" fertilizes sunlit surface waters, fueling carbon-capturing phytoplankton blooms.' }
+          ]
         }
       ];
 
@@ -2233,7 +2414,7 @@
 
         const exp = isExplorer();
         el.headerSubtitle.textContent = exp
-          ? '6 Global Biomes • Story Quests • Eco-Charities'
+          ? '8 Global Biomes • Story Quests • Eco-Charities'
           : 'Living Earth Campaign • Telemetry & Partner Dispatches';
 
         el.mapOceanRect.setAttribute('fill', exp ? 'url(#oceanExplorer)' : 'url(#oceanRealistic)');
@@ -2267,7 +2448,9 @@
           { label: 'Arctic Albedo', done: !!state.completed.arctic, ok: '0.78 α', bad: '0.46 α', okT: 'Stable', badT: 'Melting' },
           { label: 'Savanna Water', done: !!state.completed.savanna, ok: '94% Open', bad: '51% Blocked', okT: 'Flowing', badT: 'Drought' },
           { label: 'Blue Carbon', done: !!state.completed.mangrove, ok: '68% Shield', bad: '22% Shield', okT: 'Protected', badT: 'Exposed' },
-          { label: 'Urban Heat', done: !!state.completed.rewild, ok: '-3.8°C Cool', bad: '+4.1°C Peak', okT: 'Rewilded', badT: 'Heat Island' }
+          { label: 'Urban Heat', done: !!state.completed.rewild, ok: '-3.8°C Cool', bad: '+4.1°C Peak', okT: 'Rewilded', badT: 'Heat Island' },
+          { label: 'Wildfire Shield', done: !!state.completed.beaver, ok: '88% Wet', bad: '24% Dry', okT: 'Hydrated', badT: 'Dry Risk' },
+          { label: 'Southern Ocean', done: !!state.completed.antarctica, ok: '4.2M km² MPA', bad: 'Krill Stress', okT: 'Sanctuary', badT: 'Trawled' }
         ];
         el.telemetryStrip.innerHTML = items.map((it) => `
           <div class="pg-telem-card">
@@ -2304,10 +2487,10 @@
           el.chapterTag.textContent = 'Campaign Complete • Living Earth Network Thriving';
           el.statusTitle.textContent = exp
             ? 'Planet Health 100% — Every Biome Connected & Thriving!'
-            : 'All 6 Planetary Biomes Restored — Global Resilience 100%';
+            : 'All 8 Planetary Biomes Restored — Global Resilience 100%';
           el.statusMessage.textContent = exp
-            ? 'You answered every eco-charity call around the world! Replay missions for all 18 stars or explore any Real-World Impact guide.'
-            : 'The interconnected biosphere has stabilized from the Pacific shelf to Alpine cities. Inspect any biome’s Real-World Impact dossier to explore real conservation action.';
+            ? 'You answered every eco-charity call on every continent! Replay missions for all 24 stars or explore any Real-World Impact guide.'
+            : 'The interconnected biosphere has stabilized across all 8 biomes from Pacific coral reefs to the Rockies and Antarctica. Inspect any Real-World Impact dossier to explore real conservation action.';
           el.celebrateBtn.style.display = 'inline-flex';
         } else {
           el.chapterTag.textContent = `${nextM.chapterName} (${doneCount}/${MISSIONS.length} Biomes Restored)`;
@@ -2317,7 +2500,7 @@
           el.statusMessage.textContent = doneCount === 0
             ? (exp
                 ? 'Earth’s ecosystems are all connected! Partner eco-charities around the world are reaching out for your help — start with their incoming dispatch below!'
-                : 'Six critical Earth biomes are linked in a planetary feedback web. Respond to incoming eco-charity dispatches below or select any hotspot on the map.')
+                : 'Eight critical Earth biomes across every continent are linked in a planetary feedback web. Respond to incoming eco-charity dispatches below or select any hotspot on the map.')
             : `Your previous restorations lifted Planet Health to ${health}%. ${nextM.charity.org} is now reaching out for the next chapter!`;
           el.celebrateBtn.style.display = 'none';
         }
@@ -2691,8 +2874,8 @@
           AudioFX.win();
           el.celTitle.textContent = isExplorer() ? 'Official Planet Guardian!' : 'Living Earth Network Restored!';
           el.celBody.textContent = isExplorer()
-            ? 'You partnered with all 6 eco-charities around Earth and restored every single ecosystem — from Pacific coral reefs to the Amazon, Arctic, Savanna, Sundarbans Mangroves, and Alpine Green Cities!'
-            : 'All 6 interconnected planetary biomes are thriving at 100% biosphere resilience. Explore any Learn More dossier to connect this journey with real-world conservation initiatives.';
+            ? 'You partnered with all 8 eco-charities on every continent and restored every single ecosystem — from Pacific coral reefs to the Amazon, Arctic, Savanna, Mangroves, Alpine Green Cities, Rockies Beaver Wetlands, and Antarctica!'
+            : 'All 8 interconnected planetary biomes across every continent are thriving at 100% biosphere resilience. Explore any Learn More dossier to connect this journey with real-world conservation initiatives.';
           openModal(el.celebrationModal);
           return;
         }
@@ -2746,7 +2929,9 @@
           arctic: createArcticGame,
           savanna: createSavannaGame,
           mangrove: createMangroveGame,
-          rewild: createRewildGame
+          rewild: createRewildGame,
+          beaver: createBeaverGame,
+          antarctica: createAntarcticaGame
         };
 
         activeEngine = engineMap[mission.id](state.mode, perkId);
@@ -4082,6 +4267,785 @@
 
             ctx.font = '700 13.5px system-ui'; ctx.textAlign = 'center';
             popups.forEach((p) => { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.fillStyle = '#0f172a'; ctx.fillText(p.text, p.x+1, p.y+1); ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y); });
+            ctx.globalAlpha = 1;
+          },
+          destroy() { canvas.removeEventListener('pointerdown', onPointerDown); }
+        };
+      }
+
+      /* =========================================================
+         GAME 7: NORTH AMERICA — BEAVER WETLANDS & WILDFIRE SHIELD
+      ========================================================= */
+      function createBeaverGame(mode, perkId) {
+        const W = 800, H = 480;
+        const realistic = mode === 'fieldops';
+        let canvas, cb, time = 0, finished = false;
+        let timeLeft = realistic ? 56 : 50;
+        let forestShield = 100;
+        let timber = (realistic ? 22 : 30) + (perkId === 'bev_willow' ? 24 : 0);
+        let embersFizzled = 0;
+
+        // 8 strategic dam nodes along two winding Rockies mountain creeks
+        const DAM_SITES = [
+          { x: 185, y: 174, creek: 0 },
+          { x: 325, y: 196, creek: 0 },
+          { x: 468, y: 168, creek: 0 },
+          { x: 598, y: 204, creek: 0 },
+          { x: 205, y: 342, creek: 1 },
+          { x: 350, y: 374, creek: 1 },
+          { x: 486, y: 336, creek: 1 },
+          { x: 612, y: 368, creek: 1 }
+        ];
+
+        let dams = [];
+        let embers = [];
+        let logs = [];
+        let steams = [];
+        let popups = [];
+        let beavers = [];
+        let emberTimer = 1.6;
+        let logTimer = 2.0;
+
+        function initDams() {
+          dams = DAM_SITES.map((s) => ({ x: s.x, y: s.y, creek: s.creek, level: 0, wetness: 0, flash: 0 }));
+          if (perkId === 'bev_starter') {
+            dams[1].level = 2; dams[1].wetness = 1;
+            beavers.push({ damIdx: 1, angle: 0, speed: 1.8 });
+          } else {
+            dams[0].level = 1; dams[0].wetness = 1;
+            beavers.push({ damIdx: 0, angle: 0, speed: 1.6 });
+          }
+        }
+
+        function getCounts() {
+          const built = dams.filter((d) => d.level >= 1).length;
+          const ponds = dams.filter((d) => d.level >= 2).length;
+          const hydratedPct = Math.min(100, Math.round((built * 9 + ponds * 10)));
+          return { built, ponds, hydratedPct };
+        }
+
+        function updateHUD() {
+          const { built, ponds, hydratedPct } = getCounts();
+          cb.setStats(realistic
+            ? [`🌲 Forest Shield: ${Math.round(forestShield)}%`, `🦫 Dams: ${built}/5`, `💧 Ponds: ${ponds}/2`, `🪵 Timber: ${Math.floor(timber)}`, `💦 Hydrated: ${hydratedPct}%`, `⏱️ ${Math.ceil(timeLeft)}s`]
+            : [`🌲 Forest Shield: ${Math.round(forestShield)}%`, `🦫 Beaver Dams: ${built}/5`, `🪵 Logs: ${Math.floor(timber)}`, `💨 Fizzled: ${embersFizzled}`, `⏱️ ${Math.ceil(timeLeft)}s`]
+          );
+        }
+
+        function onPointerDown(e) {
+          if (finished) return;
+          const pt = getCanvasPoint(canvas, e);
+
+          // 1. Collect floating willow timber bundles (+10 timber)
+          for (let i = logs.length - 1; i >= 0; i--) {
+            if (Math.hypot(pt.x - logs[i].x, pt.y - logs[i].y) < 30) {
+              timber = Math.min(99, timber + 10);
+              AudioFX.collect();
+              popups.push({ x: logs[i].x, y: logs[i].y, text: '+10 🪵 Willow!', color: '#fde68a', life: 0.95 });
+              logs.splice(i, 1);
+              updateHUD();
+              return;
+            }
+          }
+
+          // 2. Build or upgrade a Beaver Dam on creek site
+          for (let idx = 0; idx < dams.length; idx++) {
+            const d = dams[idx];
+            if (Math.hypot(pt.x - d.x, pt.y - d.y) < 34) {
+              if (d.level === 0) {
+                if (timber < 12) {
+                  AudioFX.bump();
+                  popups.push({ x: d.x, y: d.y - 18, text: 'Need 12 🪵', color: '#fde68a', life: 0.9 });
+                  return;
+                }
+                timber -= 12;
+                d.level = 1;
+                d.wetness = 0.25;
+                beavers.push({ damIdx: idx, angle: Math.random() * 6, speed: 1.5 + Math.random() * 0.6 });
+                AudioFX.plant();
+                popups.push({ x: d.x, y: d.y - 22, text: '🦫 Beaver Dam Built!', color: '#86efac', life: 1.05 });
+              } else if (d.level === 1) {
+                if (timber < 10) {
+                  AudioFX.bump();
+                  popups.push({ x: d.x, y: d.y - 18, text: 'Need 10 🪵 for Pond', color: '#fde68a', life: 0.9 });
+                  return;
+                }
+                timber -= 10;
+                d.level = 2;
+                d.wetness = 1;
+                AudioFX.rescue();
+                popups.push({ x: d.x, y: d.y - 24, text: '💧 Lush Wetland Firebreak!', color: '#5eead4', life: 1.15 });
+              }
+              updateHUD();
+              return;
+            }
+          }
+
+          // 3. Emergency direct splash on a drifting wildfire ember
+          for (let i = embers.length - 1; i >= 0; i--) {
+            if (Math.hypot(pt.x - embers[i].x, pt.y - embers[i].y) < 28) {
+              const em = embers[i];
+              embersFizzled++;
+              AudioFX.collect();
+              steams.push({ x: em.x, y: em.y, r: 10, life: 0.55 });
+              popups.push({ x: em.x, y: em.y - 14, text: '💧 Splashed!', color: '#7dd3fc', life: 0.85 });
+              embers.splice(i, 1);
+              updateHUD();
+              return;
+            }
+          }
+        }
+
+        return {
+          init(c, callbacks) {
+            canvas = c; cb = callbacks;
+            initDams();
+            cb.setTools(`<span style="font-size:0.81rem;font-weight:700;color:var(--ink-muted);">🦫 Tap creek rings to build Beaver Dams (12🪵) • Tap Dams to expand into Lush Ponds (10🪵) • Tap floating logs (+10🪵) or sparks!</span>`);
+            updateHUD();
+            canvas.addEventListener('pointerdown', onPointerDown);
+          },
+          update(dt) {
+            if (finished) return;
+            time += dt;
+            timeLeft = Math.max(0, timeLeft - dt);
+            const regenRate = (realistic ? 3.5 : 4.4) + (perkId === 'bev_willow' ? 1.2 : 0);
+            timber = Math.min(99, timber + dt * regenRate);
+
+            dams.forEach((d) => {
+              if (d.level >= 1 && d.wetness < 1) d.wetness = Math.min(1, d.wetness + dt * 0.65);
+              if (d.flash > 0) d.flash = Math.max(0, d.flash - dt * 2.4);
+            });
+            beavers.forEach((b) => { b.angle += b.speed * dt; });
+
+            // Spawn drifting willow timber bundles along creeks
+            logTimer -= dt;
+            if (logTimer <= 0 && logs.length < 3) {
+              logTimer = perkId === 'bev_willow' ? 2.5 : 3.2;
+              const upper = Math.random() < 0.5;
+              logs.push({ x: 40, y: upper ? (168 + Math.random() * 44) : (334 + Math.random() * 44), vx: 52 + Math.random() * 14, phase: Math.random() * 6 });
+            }
+            for (let i = logs.length - 1; i >= 0; i--) {
+              logs[i].x += logs[i].vx * dt;
+              logs[i].phase += dt * 3;
+              if (logs[i].x > 675) logs.splice(i, 1);
+            }
+
+            // Spawn drifting wildfire embers from left hot ridge
+            emberTimer -= dt;
+            if (emberTimer <= 0) {
+              emberTimer = realistic ? (1.45 + Math.random() * 0.95) : (1.95 + Math.random() * 1.15);
+              embers.push({
+                x: -14,
+                y: 126 + Math.random() * 310,
+                vx: realistic ? (88 + Math.random() * 28) : (68 + Math.random() * 22),
+                vy: (Math.random() - 0.5) * 18,
+                phase: Math.random() * 6
+              });
+            }
+
+            // Ember movement & beaver wetland firebreak physics
+            for (let i = embers.length - 1; i >= 0; i--) {
+              const em = embers[i];
+              em.x += em.vx * dt;
+              em.y += (em.vy + Math.sin(time * 4 + em.phase) * 16) * dt;
+              if (em.y < 118) { em.y = 118; em.vy = Math.abs(em.vy); }
+              if (em.y > H - 24) { em.y = H - 24; em.vy = -Math.abs(em.vy); }
+
+              let fizzled = false;
+              for (const d of dams) {
+                if (d.level >= 1) {
+                  const shieldRadius = (d.level === 2 ? 104 : 66) * Math.max(0.55, d.wetness);
+                  if (Math.hypot(em.x - d.x, em.y - d.y) < shieldRadius) {
+                    fizzled = true;
+                    d.flash = 1.0;
+                    embersFizzled++;
+                    AudioFX.collect();
+                    steams.push({ x: em.x, y: em.y, r: 9, life: 0.6 });
+                    popups.push({ x: em.x, y: em.y - 16, text: '💨 Sizzled!', color: '#86efac', life: 0.9 });
+                    break;
+                  }
+                }
+              }
+
+              if (fizzled) {
+                embers.splice(i, 1);
+              } else if (em.x >= 688) {
+                const dmg = realistic ? 12 : 9;
+                forestShield = Math.max(0, forestShield - dmg);
+                AudioFX.bump();
+                steams.push({ x: 690, y: em.y, r: 14, life: 0.5 });
+                popups.push({ x: 678, y: em.y - 12, text: `-${dmg}% Scorched!`, color: '#fca5a5', life: 0.95 });
+                embers.splice(i, 1);
+              }
+            }
+
+            for (let i = steams.length - 1; i >= 0; i--) { steams[i].r += 28 * dt; steams[i].y -= 18 * dt; steams[i].life -= dt; if (steams[i].life <= 0) steams.splice(i, 1); }
+            for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 24 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
+
+            const { built, ponds, hydratedPct } = getCounts();
+            if (forestShield <= 0) {
+              finished = true;
+              cb.finish({ won: false, stars: 0, summary: 'Wildfire embers reached the timberline forest! Build Beaver Dams along both creeks early and upgrade them into Lush Wetland Ponds.' });
+            } else if (timeLeft <= 0) {
+              finished = true;
+              if (built >= 5) {
+                const stars = forestShield >= 80 && ponds >= 2 ? 3 : forestShield >= 55 ? 2 : 1;
+                cb.finish({ won: true, stars, summary: `Your ${built} Beaver Dams (${ponds} Lush Wetland Ponds) hydrated ${hydratedPct}% of the Rockies valley, fizzled ${embersFizzled} embers, and kept Forest Shield at ${Math.round(forestShield)}%!` });
+              } else {
+                cb.finish({ won: false, stars: 0, summary: `You saved the forest, but only built ${built}/5 Beaver Dams. Restore more creek dams to create a lasting watershed firebreak!` });
+              }
+            } else updateHUD();
+          },
+          draw(ctx) {
+            const { hydratedPct } = getCounts();
+            const frac = hydratedPct / 100;
+
+            // Sky transitioning from smoky amber haze -> crisp Rockies alpine blue
+            const sky = ctx.createLinearGradient(0, 0, 0, 118);
+            sky.addColorStop(0, `rgb(${Math.round(132 - 80 * frac)}, ${Math.round(86 + 78 * frac)}, ${Math.round(64 + 148 * frac)})`);
+            sky.addColorStop(1, `rgb(${Math.round(218 - 72 * frac)}, ${Math.round(146 + 64 * frac)}, ${Math.round(98 + 128 * frac)})`);
+            ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 120);
+
+            // Rocky Mountain snow-capped peaks
+            const peaks = [[80, 118, 175, 24, 275, 118], [230, 118, 355, 16, 480, 118], [420, 118, 560, 28, 700, 118], [600, 118, 725, 22, 830, 118]];
+            peaks.forEach(([x1, y1, mx, my, x2, y2], idx) => {
+              ctx.fillStyle = idx % 2 === 0 ? '#475569' : '#334155';
+              ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(mx, my); ctx.lineTo(x2, y2); ctx.closePath(); ctx.fill();
+              ctx.fillStyle = '#e2e8f0';
+              ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx - 28, my + 30); ctx.lineTo(mx, my + 22); ctx.lineTo(mx + 28, my + 30); ctx.closePath(); ctx.fill();
+            });
+
+            // Valley Meadow Floor (parched golden tan -> vibrant alpine green as wetlands grow)
+            const ground = ctx.createLinearGradient(0, 115, 0, H);
+            ground.addColorStop(0, `rgb(${Math.round(180 - 92 * frac)}, ${Math.round(152 + 28 * frac)}, ${Math.round(98 - 22 * frac)})`);
+            ground.addColorStop(1, `rgb(${Math.round(148 - 84 * frac)}, ${Math.round(122 + 34 * frac)}, ${Math.round(76 - 16 * frac)})`);
+            ctx.fillStyle = ground; ctx.fillRect(0, 115, W, H - 115);
+
+            // Left wildfire glow edge
+            const fireGlow = ctx.createLinearGradient(0, 115, 68, 115);
+            fireGlow.addColorStop(0, 'rgba(239, 68, 68, 0.42)');
+            fireGlow.addColorStop(1, 'rgba(239, 68, 68, 0)');
+            ctx.fillStyle = fireGlow; ctx.fillRect(0, 115, 68, H - 115);
+
+            // Two winding Rockies creeks
+            const drawCreek = (pts) => {
+              ctx.strokeStyle = '#6b4f35'; ctx.lineWidth = 34; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+              ctx.beginPath(); pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+              ctx.strokeStyle = '#2b8cc4'; ctx.lineWidth = 24;
+              ctx.beginPath(); pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+              ctx.strokeStyle = 'rgba(186, 240, 255, 0.35)'; ctx.lineWidth = 3; ctx.setLineDash([12, 14]); ctx.lineDashOffset = -time * 36;
+              ctx.beginPath(); pts.forEach(([x, y], i) => i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)); ctx.stroke();
+              ctx.setLineDash([]);
+            };
+            drawCreek([[0, 168], [185, 174], [325, 196], [468, 168], [598, 204], [692, 224]]);
+            drawCreek([[0, 336], [205, 342], [350, 374], [486, 336], [612, 368], [692, 384]]);
+
+            // Hydrated Emerald Wetland Auras (drawn beneath dams)
+            dams.forEach((d) => {
+              if (d.level >= 1) {
+                const rad = (d.level === 2 ? 104 : 66) * Math.max(0.55, d.wetness);
+                const aura = ctx.createRadialGradient(d.x, d.y, 12, d.x, d.y, rad);
+                aura.addColorStop(0, 'rgba(34, 197, 94, 0.56)');
+                aura.addColorStop(0.62, 'rgba(16, 185, 129, 0.34)');
+                aura.addColorStop(1, 'rgba(16, 185, 129, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath(); ctx.arc(d.x, d.y, rad, 0, Math.PI * 2); ctx.fill();
+
+                ctx.strokeStyle = d.flash > 0 ? '#ffffff' : (d.level === 2 ? 'rgba(94, 234, 212, 0.72)' : 'rgba(134, 239, 172, 0.5)');
+                ctx.lineWidth = d.flash > 0 ? 3 : 1.6;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath(); ctx.arc(d.x, d.y, rad, 0, Math.PI * 2); ctx.stroke();
+                ctx.setLineDash([]);
+              }
+            });
+
+            // Right Timberline Pine Forest & Ranger Outpost
+            const forestGrad = ctx.createLinearGradient(684, 0, W, 0);
+            forestGrad.addColorStop(0, '#1f4d36'); forestGrad.addColorStop(1, '#123324');
+            ctx.fillStyle = forestGrad; ctx.fillRect(688, 115, W - 688, H - 115);
+            for (let py = 148; py < 455; py += 52) {
+              const px = 718 + (py % 104 === 44 ? 26 : 0);
+              ctx.fillStyle = '#5c3a21'; ctx.fillRect(px - 3, py + 8, 6, 12);
+              ctx.fillStyle = '#228b4e';
+              ctx.beginPath(); ctx.moveTo(px, py - 20); ctx.lineTo(px - 16, py + 10); ctx.lineTo(px + 16, py + 10); ctx.closePath(); ctx.fill();
+            }
+            // Ranger Cabin
+            ctx.fillStyle = '#92400e'; drawRoundedRect(ctx, 738, 266, 46, 28, 4); ctx.fill();
+            ctx.fillStyle = '#b45309'; ctx.beginPath(); ctx.moveTo(732, 268); ctx.lineTo(761, 246); ctx.lineTo(790, 268); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#fef08a'; ctx.fillRect(754, 275, 14, 11);
+            ctx.fillStyle = 'rgba(11, 24, 36, 0.8)'; drawRoundedRect(ctx, 694, 124, 98, 22, 8); ctx.fill();
+            ctx.font = '700 10px system-ui'; ctx.fillStyle = '#86efac'; ctx.textAlign = 'center';
+            ctx.fillText(`🌲 SHIELD ${Math.round(forestShield)}%`, 743, 139);
+
+            // Dam Sites, Beaver Ponds & Lodge Architecture
+            dams.forEach((d) => {
+              if (d.level === 0) {
+                ctx.strokeStyle = `rgba(254, 240, 138, ${0.55 + 0.35 * Math.sin(time * 4 + d.x)})`;
+                ctx.lineWidth = 2.2; ctx.setLineDash([4, 4]);
+                ctx.beginPath(); ctx.arc(d.x, d.y, 20, 0, Math.PI * 2); ctx.stroke();
+                ctx.setLineDash([]);
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.72)'; drawRoundedRect(ctx, d.x - 28, d.y + 18, 56, 17, 7); ctx.fill();
+                ctx.font = '700 9.5px system-ui'; ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center';
+                ctx.fillText('Dam 12🪵', d.x, d.y + 30);
+              } else {
+                // Cool Blue Beaver Pond
+                const pr = d.level === 2 ? 38 : 24;
+                ctx.fillStyle = d.level === 2 ? '#0284c7' : '#0ea5e9';
+                ctx.beginPath(); ctx.ellipse(d.x - 8, d.y, pr, pr * 0.72, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = 'rgba(186, 240, 255, 0.35)';
+                ctx.beginPath(); ctx.ellipse(d.x - 14, d.y - 5, pr * 0.45, pr * 0.22, -0.2, 0, Math.PI * 2); ctx.fill();
+
+                // Woven Stick & Mud Beaver Dam Wall
+                ctx.strokeStyle = '#78350f'; ctx.lineWidth = d.level === 2 ? 9 : 6.5; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.arc(d.x - 4, d.y, pr * 0.85, -0.78, 0.78); ctx.stroke();
+                ctx.strokeStyle = '#b45309'; ctx.lineWidth = 2.5;
+                ctx.beginPath(); ctx.arc(d.x - 2, d.y, pr * 0.85, -0.68, 0.68); ctx.stroke();
+
+                if (d.level === 1) {
+                  ctx.fillStyle = 'rgba(15, 23, 42, 0.75)'; drawRoundedRect(ctx, d.x - 32, d.y + 22, 64, 17, 7); ctx.fill();
+                  ctx.font = '700 9.5px system-ui'; ctx.fillStyle = '#5eead4'; ctx.textAlign = 'center';
+                  ctx.fillText('Pond 10🪵', d.x, d.y + 34);
+                } else {
+                  // Lily pads & frog / trout details on Lush Wetland Pond!
+                  ctx.fillStyle = '#4ade80';
+                  ctx.beginPath(); ctx.arc(d.x - 24, d.y + 10, 6, 0.2, Math.PI * 1.85); ctx.fill();
+                  ctx.beginPath(); ctx.arc(d.x + 12, d.y - 22, 5.5, 0.5, Math.PI * 2.1); ctx.fill();
+                  ctx.font = '13px system-ui'; ctx.textAlign = 'center';
+                  ctx.fillText('🐸', d.x - 24, d.y + 12);
+                  ctx.fillText('🐟', d.x - 4 + Math.sin(time * 3 + d.x) * 8, d.y - 4);
+                }
+              }
+            });
+
+            // Swimming Beavers patrolling their ponds!
+            ctx.font = '18px system-ui'; ctx.textAlign = 'center';
+            beavers.forEach((b) => {
+              const d = dams[b.damIdx];
+              const bx = d.x - 8 + Math.cos(b.angle) * (d.level === 2 ? 22 : 13);
+              const by = d.y + Math.sin(b.angle) * (d.level === 2 ? 13 : 8);
+              ctx.fillText('🦫', bx, by + 6);
+            });
+
+            // Drifting Willow Timber Bundles
+            logs.forEach((lg) => {
+              const bob = Math.sin(lg.phase) * 3;
+              ctx.save(); ctx.translate(lg.x, lg.y + bob);
+              ctx.fillStyle = 'rgba(254, 240, 138, 0.26)'; ctx.beginPath(); ctx.arc(0, 0, 21, 0, Math.PI * 2); ctx.fill();
+              ctx.font = '20px system-ui'; ctx.textAlign = 'center'; ctx.fillText('🪵', 0, 7);
+              ctx.font = '700 9.5px system-ui'; ctx.fillStyle = '#fef08a'; ctx.fillText('+10', 0, -14);
+              ctx.restore();
+            });
+
+            // Drifting Wildfire Embers
+            embers.forEach((em) => {
+              const flicker = 0.85 + Math.sin(time * 18 + em.phase) * 0.25;
+              const grad = ctx.createRadialGradient(em.x, em.y, 2, em.x, em.y, 16 * flicker);
+              grad.addColorStop(0, '#fef08a');
+              grad.addColorStop(0.45, '#f97316');
+              grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+              ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(em.x, em.y, 16 * flicker, 0, Math.PI * 2); ctx.fill();
+              ctx.font = '16px system-ui'; ctx.textAlign = 'center'; ctx.fillText('🔥', em.x, em.y + 5);
+            });
+
+            // Steam Puffs when embers sizzle out
+            steams.forEach((st) => {
+              ctx.save(); ctx.globalAlpha = Math.max(0, st.life * 1.4);
+              ctx.fillStyle = '#e2f1fc'; ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            });
+
+            // Floating Popups
+            ctx.font = '700 13.5px system-ui'; ctx.textAlign = 'center';
+            popups.forEach((p) => { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.fillStyle = '#0f172a'; ctx.fillText(p.text, p.x + 1, p.y + 1); ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y); });
+            ctx.globalAlpha = 1;
+          },
+          destroy() { canvas.removeEventListener('pointerdown', onPointerDown); }
+        };
+      }
+
+      /* =========================================================
+         GAME 8: ANTARCTICA — SOUTHERN OCEAN KRILL SANCTUARY
+      ========================================================= */
+      function createAntarcticaGame(mode, perkId) {
+        const W = 800, H = 480;
+        const realistic = mode === 'fieldops';
+        let canvas, cb, time = 0, finished = false;
+        let timeLeft = realistic ? 66 : 60;
+        let sanctuaryScore = 0;
+        let carbonLocked = 0;
+        let trawlersRedirected = 0;
+        const MAX_BUOYS = 4;
+        const BUOY_RADIUS = perkId === 'ant_buoy' ? 106 : 88;
+
+        // 5 drifting Antarctic krill swarms
+        const swarms = [
+          { x: 245, y: 182, vx: 12, vy: 8, phase: 0, protected: false },
+          { x: 385, y: 278, vx: -10, vy: 11, phase: 1.4, protected: false },
+          { x: 525, y: 176, vx: 11, vy: -9, phase: 2.8, protected: false },
+          { x: 310, y: 392, vx: 13, vy: -8, phase: 4.1, protected: false },
+          { x: 555, y: 356, vx: -12, vy: -10, phase: 5.2, protected: false }
+        ];
+
+        let buoys = [];
+        let trawlers = [];
+        let blooms = [];
+        let popups = [];
+        let penguins = [
+          { x: 96, y: 200, state: 'shore', targetIdx: 0, homeY: 200, phase: 0 },
+          { x: 88, y: 295, state: 'shore', targetIdx: 1, homeY: 295, phase: 1.8 },
+          { x: 98, y: 388, state: 'shore', targetIdx: 3, homeY: 388, phase: 3.4 }
+        ];
+        let whale = { x: 420, y: 240, vx: 44, vy: 16, bloomCd: 3.2 };
+        let trawlerTimer = 2.0;
+
+        if (perkId === 'ant_buoy') {
+          buoys.push({ x: swarms[0].x, y: swarms[0].y, pulse: 0 });
+          buoys.push({ x: swarms[1].x, y: swarms[1].y, pulse: 2 });
+        }
+
+        function updateHUD() {
+          const protectedCount = swarms.filter((s) => s.protected).length;
+          cb.setStats(realistic
+            ? [`🛡️ Sanctuary: ${Math.min(100, Math.round(sanctuaryScore))}%`, `🦐 Protected Krill: ${protectedCount}/5`, `📡 Buoys: ${buoys.length}/${MAX_BUOYS}`, `🐋 Whale C: ${carbonLocked}t`, `⏱️ ${Math.ceil(timeLeft)}s`]
+            : [`🐧 Sanctuary: ${Math.min(100, Math.round(sanctuaryScore))}%`, `🦐 Safe Krill: ${protectedCount}/5`, `📡 Buoys: ${buoys.length}/${MAX_BUOYS}`, `⏱️ ${Math.ceil(timeLeft)}s`]
+          );
+        }
+
+        function onPointerDown(e) {
+          if (finished) return;
+          const pt = getCanvasPoint(canvas, e);
+
+          // 1. Harvest emerald Whale Pump Phytoplankton Blooms (+8% Sanctuary + Carbon!)
+          for (let i = blooms.length - 1; i >= 0; i--) {
+            if (Math.hypot(pt.x - blooms[i].x, pt.y - blooms[i].y) < 34) {
+              const bl = blooms[i];
+              sanctuaryScore = Math.min(100, sanctuaryScore + 8);
+              carbonLocked += 35;
+              AudioFX.rescue();
+              popups.push({ x: bl.x, y: bl.y - 14, text: '🌿 +8% Whale Pump Bloom!', color: '#5eead4', life: 1.05 });
+              blooms.splice(i, 1);
+              updateHUD();
+              return;
+            }
+          }
+
+          // 2. Hail & Redirect approaching Industrial Krill Trawlers
+          for (const tr of trawlers) {
+            if (!tr.retreating && Math.hypot(pt.x - tr.x, pt.y - tr.y) < 36) {
+              tr.retreating = true;
+              trawlersRedirected++;
+              sanctuaryScore = Math.min(100, sanctuaryScore + 3.5);
+              AudioFX.collect();
+              popups.push({ x: tr.x, y: tr.y - 20, text: '📻 Trawler Redirected!', color: '#7dd3fc', life: 1.0 });
+              updateHUD();
+              return;
+            }
+          }
+
+          // 3. Deploy MPA Sanctuary Buoy in the Southern Ocean
+          if (pt.x > 142 && pt.y > 104 && pt.x < W - 24 && pt.y < H - 20) {
+            if (buoys.length >= MAX_BUOYS) buoys.shift();
+            buoys.push({ x: pt.x, y: pt.y, pulse: 0 });
+            AudioFX.plant();
+            popups.push({ x: pt.x, y: pt.y - 22, text: '📡 MPA Sanctuary Buoy!', color: '#38bdf8', life: 0.95 });
+            updateHUD();
+          }
+        }
+
+        return {
+          init(c, callbacks) {
+            canvas = c; cb = callbacks;
+            cb.setTools(`<span style="font-size:0.81rem;font-weight:700;color:var(--ink-muted);">📡 Tap ocean over pink krill to drop MPA Buoys (max 4) • Tap gray trawlers to redirect • Tap green Whale Pump blooms!</span>`);
+            updateHUD();
+            canvas.addEventListener('pointerdown', onPointerDown);
+          },
+          update(dt) {
+            if (finished) return;
+            time += dt;
+            timeLeft = Math.max(0, timeLeft - dt);
+
+            buoys.forEach((b) => { b.pulse += dt * 3; });
+
+            // Drift krill swarms & check buoy protection
+            let protectedCount = 0;
+            swarms.forEach((s) => {
+              s.phase += dt * 2.4;
+              s.x += s.vx * dt; s.y += s.vy * dt;
+              if (s.x < 178 || s.x > 650) s.vx *= -1;
+              if (s.y < 126 || s.y > 442) s.vy *= -1;
+              s.protected = buoys.some((b) => Math.hypot(s.x - b.x, s.y - b.y) <= BUOY_RADIUS);
+              if (s.protected) protectedCount++;
+            });
+
+            // Passive Sanctuary Balance gain proportional to protected krill swarms
+            if (protectedCount > 0) {
+              sanctuaryScore = Math.min(100, sanctuaryScore + dt * (protectedCount * (realistic ? 0.68 : 0.88)));
+            }
+
+            // Blue Whale glides toward protected swarms & triggers Whale Pump phytoplankton blooms!
+            const safeSwarms = swarms.filter((s) => s.protected);
+            if (safeSwarms.length > 0) {
+              const target = safeSwarms[Math.floor(time / 5) % safeSwarms.length];
+              const dx = target.x - whale.x, dy = target.y - whale.y;
+              const dist = Math.hypot(dx, dy) || 1;
+              whale.vx += ((dx / dist) * 62 - whale.vx) * Math.min(1, dt * 1.8);
+              whale.vy += ((dy / dist) * 62 - whale.vy) * Math.min(1, dt * 1.8);
+              whale.bloomCd -= dt * (perkId === 'ant_sonar' ? 1.35 : 1);
+              if (whale.bloomCd <= 0 && dist < 85 && blooms.length < 3) {
+                whale.bloomCd = realistic ? 5.2 : 4.4;
+                blooms.push({ x: whale.x, y: whale.y, life: 7.5, phase: 0 });
+                AudioFX.collect();
+              }
+            }
+            whale.x += whale.vx * dt; whale.y += whale.vy * dt;
+            if (whale.x < 175 || whale.x > 730) whale.vx *= -1;
+            if (whale.y < 126 || whale.y > 445) whale.vy *= -1;
+
+            // Update phytoplankton blooms (auto-absorb for smaller bonus if not tapped)
+            for (let i = blooms.length - 1; i >= 0; i--) {
+              blooms[i].phase += dt * 3;
+              blooms[i].life -= dt;
+              if (blooms[i].life <= 0) {
+                sanctuaryScore = Math.min(100, sanctuaryScore + 3);
+                carbonLocked += 15;
+                blooms.splice(i, 1);
+              }
+            }
+
+            // Emperor Penguins swim out to protected krill swarms & bring food home!
+            penguins.forEach((pg, idx) => {
+              pg.phase += dt * 5;
+              const target = swarms[pg.targetIdx % swarms.length];
+              if (pg.state === 'shore') {
+                if (safeSwarms.length > 0) {
+                  pg.targetIdx = swarms.indexOf(safeSwarms[idx % safeSwarms.length]);
+                  pg.state = 'foraging';
+                }
+              } else if (pg.state === 'foraging') {
+                const dx = target.x - pg.x, dy = target.y - pg.y, d = Math.hypot(dx, dy) || 1;
+                pg.x += (dx / d) * 95 * dt; pg.y += (dy / d) * 95 * dt;
+                if (d < 18) pg.state = 'returning';
+              } else {
+                const dx = 94 - pg.x, dy = pg.homeY - pg.y, d = Math.hypot(dx, dy) || 1;
+                pg.x += (dx / d) * 98 * dt; pg.y += (dy / d) * 98 * dt;
+                if (d < 14) {
+                  pg.state = 'shore';
+                  sanctuaryScore = Math.min(100, sanctuaryScore + 2.2);
+                }
+              }
+            });
+
+            // Spawn Industrial Krill Trawlers from right ocean border
+            trawlerTimer -= dt;
+            if (trawlerTimer <= 0 && trawlers.length < (realistic ? 3 : 2)) {
+              trawlerTimer = realistic ? (4.0 + Math.random() * 1.8) : (5.0 + Math.random() * 2.0);
+              const tIdx = Math.floor(Math.random() * swarms.length);
+              trawlers.push({
+                x: W + 30,
+                y: 135 + Math.random() * 285,
+                targetIdx: tIdx,
+                speed: (realistic ? 58 : 44) * (perkId === 'ant_sonar' ? 0.8 : 1),
+                retreating: false
+              });
+            }
+
+            for (let i = trawlers.length - 1; i >= 0; i--) {
+              const tr = trawlers[i];
+              if (tr.retreating) {
+                tr.x += 98 * dt;
+                if (tr.x > W + 50) trawlers.splice(i, 1);
+                continue;
+              }
+              const target = swarms[tr.targetIdx];
+              const dx = target.x - tr.x, dy = target.y - tr.y, d = Math.hypot(dx, dy) || 1;
+              tr.x += (dx / d) * tr.speed * dt;
+              tr.y += (dy / d) * tr.speed * dt;
+
+              // Check if blocked by an MPA Sanctuary Buoy dome
+              const blockedBy = buoys.find((b) => Math.hypot(tr.x - b.x, tr.y - b.y) < BUOY_RADIUS + 8);
+              if (blockedBy) {
+                tr.retreating = true;
+                trawlersRedirected++;
+                sanctuaryScore = Math.min(100, sanctuaryScore + 2.5);
+                AudioFX.collect();
+                popups.push({ x: tr.x, y: tr.y - 18, text: '🛡️ MPA Protected!', color: '#5eead4', life: 0.95 });
+              } else if (d < 24) {
+                tr.retreating = true;
+                const loss = realistic ? 6 : 4;
+                sanctuaryScore = Math.max(0, sanctuaryScore - loss);
+                AudioFX.bump();
+                popups.push({ x: target.x, y: target.y - 16, text: `-${loss}% Krill Trawled!`, color: '#fca5a5', life: 1.0 });
+              }
+            }
+
+            for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 24 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
+
+            if (sanctuaryScore >= 100) {
+              finished = true;
+              const stars = timeLeft >= 16 || trawlersRedirected >= 4 ? 3 : timeLeft >= 7 ? 2 : 1;
+              cb.finish({ won: true, stars, summary: `Southern Ocean MPA established! You redirected ${trawlersRedirected} krill trawlers, nourished the Emperor penguin colony, and locked ${carbonLocked}t of Whale Pump carbon!` });
+            } else if (timeLeft <= 0) {
+              finished = true;
+              cb.finish({ won: false, stars: 0, summary: `Winter pack ice arrived at ${Math.round(sanctuaryScore)}% Sanctuary Balance. Keep MPA Buoys over pink krill swarms and tap emerald Whale Pump blooms!` });
+            } else updateHUD();
+          },
+          draw(ctx) {
+            // Antarctic Polar Twilight Sky + Aurora Australis
+            const sky = ctx.createLinearGradient(0, 0, 0, 96);
+            sky.addColorStop(0, '#07152a');
+            sky.addColorStop(1, '#12395b');
+            ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 98);
+
+            // Aurora Australis Ribbons
+            ctx.save();
+            const aurora = ctx.createLinearGradient(140, 12, 740, 74);
+            aurora.addColorStop(0, 'rgba(34, 211, 238, 0.08)');
+            aurora.addColorStop(0.38, 'rgba(52, 211, 153, 0.36)');
+            aurora.addColorStop(0.7, 'rgba(167, 139, 250, 0.28)');
+            aurora.addColorStop(1, 'rgba(34, 211, 238, 0.05)');
+            ctx.strokeStyle = aurora; ctx.lineWidth = 22; ctx.lineCap = 'round';
+            ctx.beginPath();
+            for (let x = 140; x <= 760; x += 28) {
+              const y = 38 + Math.sin(x * 0.015 + time * 1.4) * 14;
+              if (x === 140) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+
+            // Distant Antarctic Peninsula Peaks
+            ctx.fillStyle = '#cbe7f8';
+            ctx.beginPath(); ctx.moveTo(0, 98); ctx.lineTo(58, 34); ctx.lineTo(122, 98); ctx.lineTo(174, 48); ctx.lineTo(240, 98); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#92c5e3';
+            ctx.beginPath(); ctx.moveTo(58, 34); ctx.lineTo(84, 98); ctx.lineTo(122, 98); ctx.closePath(); ctx.fill();
+
+            // Deep Cobalt Southern Ocean
+            const ocean = ctx.createLinearGradient(130, 96, W, H);
+            ocean.addColorStop(0, '#0b3a63');
+            ocean.addColorStop(0.55, '#082c4e');
+            ocean.addColorStop(1, '#051d36');
+            ctx.fillStyle = ocean; ctx.fillRect(0, 96, W, H - 96);
+
+            // Ocean swell ripples
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)'; ctx.lineWidth = 1.4;
+            for (let y = 132; y < H; y += 44) {
+              ctx.beginPath(); ctx.moveTo(140, y); ctx.quadraticCurveTo(460, y + Math.sin(time * 1.8 + y) * 5, W, y); ctx.stroke();
+            }
+
+            // Floating Tabular Icebergs
+            [[690, 126, 56, 22], [210, 446, 48, 18], [670, 434, 62, 20]].forEach(([ix, iy, iw, ih]) => {
+              ctx.fillStyle = 'rgba(186, 230, 253, 0.2)'; ctx.beginPath(); ctx.ellipse(ix, iy + ih * 0.6, iw * 0.65, 8, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#e0f2fe'; drawRoundedRect(ctx, ix - iw / 2, iy - ih / 2, iw, ih, 5); ctx.fill();
+              ctx.fillStyle = '#bae6fd'; ctx.fillRect(ix - iw / 2 + 4, iy + 2, iw - 8, ih / 2 - 2);
+            });
+
+            // Left Antarctic Ice Shelf (Penguin Colony Home)
+            const shelf = ctx.createLinearGradient(0, 96, 140, 96);
+            shelf.addColorStop(0, '#f0f9ff'); shelf.addColorStop(0.85, '#dbeafe'); shelf.addColorStop(1, '#93c5fd');
+            ctx.fillStyle = shelf;
+            ctx.beginPath(); ctx.moveTo(0, 96); ctx.lineTo(132, 96); ctx.quadraticCurveTo(146, 210, 128, 310); ctx.quadraticCurveTo(142, 400, 126, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = 'rgba(11, 24, 36, 0.78)'; drawRoundedRect(ctx, 10, 108, 114, 22, 8); ctx.fill();
+            ctx.font = '700 10px system-ui'; ctx.fillStyle = '#7dd3fc'; ctx.textAlign = 'center';
+            ctx.fillText('🐧 PENGUIN COLONY', 67, 123);
+            // Fluffy Penguin Chicks waiting on ice shelf
+            ctx.font = '15px system-ui';
+            [174, 268, 360, 424].forEach((cy) => ctx.fillText('🐥', 44, cy));
+
+            // MPA Sanctuary Buoy Protection Domes
+            buoys.forEach((b) => {
+              const glow = ctx.createRadialGradient(b.x, b.y, 8, b.x, b.y, BUOY_RADIUS);
+              glow.addColorStop(0, 'rgba(34, 211, 238, 0.28)');
+              glow.addColorStop(0.75, 'rgba(34, 211, 238, 0.14)');
+              glow.addColorStop(1, 'rgba(34, 211, 238, 0.03)');
+              ctx.fillStyle = glow;
+              ctx.beginPath(); ctx.arc(b.x, b.y, BUOY_RADIUS, 0, Math.PI * 2); ctx.fill();
+
+              ctx.strokeStyle = `rgba(56, 189, 248, ${0.65 + 0.25 * Math.sin(b.pulse)})`;
+              ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]);
+              ctx.beginPath(); ctx.arc(b.x, b.y, BUOY_RADIUS, 0, Math.PI * 2); ctx.stroke();
+              ctx.setLineDash([]);
+
+              // Floating Solar MPA Buoy Beacon
+              ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(b.x, b.y, 8, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(b.x, b.y - 3, 3.2, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.6;
+              ctx.beginPath(); ctx.arc(b.x, b.y, 13 + (b.pulse % 3) * 4, 0, Math.PI * 2); ctx.stroke();
+            });
+
+            // Glowing Pink Antarctic Krill Swarms
+            swarms.forEach((s) => {
+              const halo = ctx.createRadialGradient(s.x, s.y, 4, s.x, s.y, 32);
+              halo.addColorStop(0, s.protected ? 'rgba(251, 113, 133, 0.72)' : 'rgba(244, 114, 182, 0.45)');
+              halo.addColorStop(1, 'rgba(244, 114, 182, 0)');
+              ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(s.x, s.y, 32, 0, Math.PI * 2); ctx.fill();
+              for (let k = 0; k < 7; k++) {
+                const a = s.phase + k * 0.9;
+                const kx = s.x + Math.cos(a) * (10 + (k % 3) * 5);
+                const ky = s.y + Math.sin(a * 1.2) * (8 + (k % 2) * 5);
+                ctx.fillStyle = s.protected ? '#fda4af' : '#f472b6';
+                ctx.beginPath(); ctx.ellipse(kx, ky, 4.2, 1.9, a, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.font = '700 9.5px system-ui'; ctx.textAlign = 'center';
+              ctx.fillStyle = s.protected ? '#86efac' : '#fbcfe8';
+              ctx.fillText(s.protected ? '✓ SAFE KRILL' : '🦐 KRILL', s.x, s.y + 28);
+            });
+
+            // Emerald Whale Pump Phytoplankton Blooms
+            blooms.forEach((bl) => {
+              const r = 24 + Math.sin(bl.phase) * 4;
+              const bg = ctx.createRadialGradient(bl.x, bl.y, 3, bl.x, bl.y, r);
+              bg.addColorStop(0, 'rgba(110, 231, 183, 0.92)');
+              bg.addColorStop(0.6, 'rgba(16, 185, 129, 0.45)');
+              bg.addColorStop(1, 'rgba(16, 185, 129, 0)');
+              ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bl.x, bl.y, r, 0, Math.PI * 2); ctx.fill();
+              ctx.font = '700 10px system-ui'; ctx.fillStyle = '#ecfdf5'; ctx.textAlign = 'center';
+              ctx.fillText('🌿 +8% Bloom', bl.x, bl.y + 4);
+            });
+
+            // Majestic Antarctic Blue Whale
+            ctx.save();
+            ctx.translate(whale.x, whale.y);
+            if (whale.vx < 0) ctx.scale(-1, 1);
+            ctx.fillStyle = '#38bdf8';
+            ctx.beginPath(); ctx.ellipse(0, 0, 26, 11, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0284c7';
+            ctx.beginPath(); ctx.moveTo(-22, 0); ctx.lineTo(-35, -10); ctx.lineTo(-31, 0); ctx.lineTo(-35, 10); ctx.closePath(); ctx.fill();
+            ctx.fillStyle = '#e0f2fe'; ctx.beginPath(); ctx.ellipse(6, 5, 14, 4, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(16, -2, 2, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            // Swimming / Waddling Emperor Penguins
+            ctx.font = '20px system-ui'; ctx.textAlign = 'center';
+            penguins.forEach((pg) => {
+              const bob = Math.sin(pg.phase) * 2.5;
+              ctx.fillText('🐧', pg.x, pg.y + bob + 6);
+            });
+
+            // Industrial Krill Trawlers
+            trawlers.forEach((tr) => {
+              ctx.save(); ctx.translate(tr.x, tr.y);
+              if (tr.retreating) ctx.scale(-1, 1);
+              ctx.fillStyle = tr.retreating ? '#475569' : '#334155';
+              ctx.beginPath(); ctx.moveTo(-24, 4); ctx.lineTo(22, 4); ctx.lineTo(15, 14); ctx.lineTo(-18, 14); ctx.closePath(); ctx.fill();
+              ctx.fillStyle = tr.retreating ? '#94a3b8' : '#ef4444';
+              ctx.fillRect(-10, -7, 20, 11);
+              ctx.fillStyle = '#e2e8f0'; ctx.fillRect(2, -13, 6, 6);
+              ctx.restore();
+              if (!tr.retreating) {
+                ctx.fillStyle = 'rgba(15, 23, 42, 0.8)'; drawRoundedRect(ctx, tr.x - 36, tr.y - 30, 72, 17, 7); ctx.fill();
+                ctx.font = '700 9.5px system-ui'; ctx.fillStyle = '#fca5a5'; ctx.textAlign = 'center';
+                ctx.fillText('Tap to Redirect', tr.x, tr.y - 18);
+              }
+            });
+
+            // Sanctuary Progress Bar at top right of ocean
+            ctx.fillStyle = 'rgba(7, 21, 42, 0.78)'; drawRoundedRect(ctx, 560, 14, 224, 24, 10); ctx.fill();
+            ctx.fillStyle = '#06b6d4'; drawRoundedRect(ctx, 564, 18, Math.max(8, (216 * Math.min(100, sanctuaryScore)) / 100), 16, 7); ctx.fill();
+            ctx.font = '700 10.5px system-ui'; ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+            ctx.fillText(`ANTARCTIC MPA SANCTUARY ${Math.round(sanctuaryScore)}%`, 672, 30);
+
+            // Floating Popups
+            ctx.font = '700 13.5px system-ui'; ctx.textAlign = 'center';
+            popups.forEach((p) => { ctx.globalAlpha = Math.max(0, Math.min(1, p.life)); ctx.fillStyle = '#0f172a'; ctx.fillText(p.text, p.x + 1, p.y + 1); ctx.fillStyle = p.color; ctx.fillText(p.text, p.x, p.y); });
             ctx.globalAlpha = 1;
           },
           destroy() { canvas.removeEventListener('pointerdown', onPointerDown); }

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Planet Guardians: Living Earth",
   "short_name": "Planet Guardians",
-  "description": "Explore 6 global biomes, partner with eco-charities, protect fragile ecosystems, and discover real-world environmental science in Explorer (Kids) or Field Ops (Realistic) mode.",
+  "description": "Explore 8 global biomes across every continent, partner with eco-charities, protect fragile ecosystems, and discover real-world environmental science in Explorer (Kids) or Field Ops (Realistic) mode.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

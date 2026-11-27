@@ -3,7 +3,7 @@
 Your `planet-guardians/` folder is now **100% ready for online hosting and Google Play packaging**.
 
 ## What's Inside This Repository
-- `index.html` — The complete 6-biome game (with Explorer & Field Ops modes + Google Play Families Parental Gate)
+- `index.html` — The complete 8-biome game covering every continent (with Explorer & Field Ops modes + Google Play Families Parental Gate)
 - `manifest.json` — Tells Android your game's title, icons, colors, and full-screen display mode
 - `sw.js` + `offline.html` — Online-first service worker with a friendly reconnect page if internet drops
 - `privacy.html` — Ready-to-host Privacy Policy (configured with `andyherring73@gmail.com`)
