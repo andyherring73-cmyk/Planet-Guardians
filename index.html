@@ -2571,6 +2571,8 @@
 
           const ringColor = comp ? '#22c55e' : m.pinColor;
           const labelBg = exp ? '#103247' : '#081a2a';
+          const labelText = exp ? m.explorerTitle : m.title;
+          const estW = Math.max(132, Math.round(labelText.length * 6.5 + 24));
 
           g.innerHTML = `
             <circle cx="0" cy="4" r="30" fill="transparent"/>
@@ -2579,8 +2581,8 @@
               <circle cx="0" cy="0" r="18" fill="${exp ? '#ffffff' : '#0e2538'}" stroke="${ringColor}" stroke-width="3" filter="url(#continentShadow)"/>
               <text x="0" y="6" text-anchor="middle" font-size="17">${m.icon}</text>
               <g transform="translate(0, 28)">
-                <rect x="-70" y="-10" width="140" height="20" rx="10" fill="${labelBg}" fill-opacity="0.92" stroke="${exp ? 'none' : ringColor}" stroke-width="${exp ? 0 : 1}"/>
-                <text x="0" y="3.5" text-anchor="middle" fill="#f0f9ff" font-size="10" font-weight="700">${exp ? m.explorerTitle : m.title}</text>
+                <rect class="pin-label-bg" x="${-estW / 2}" y="-10" width="${estW}" height="20" rx="10" fill="${labelBg}" fill-opacity="0.92" stroke="${exp ? 'none' : ringColor}" stroke-width="${exp ? 0 : 1}"/>
+                <text class="pin-label-txt" x="0" y="3.5" text-anchor="middle" fill="#f0f9ff" font-size="10" font-weight="700">${labelText}</text>
               </g>
               ${comp
                 ? `<g transform="translate(15, -15)"><circle r="9" fill="#22c55e" stroke="#fff" stroke-width="1.6"/><text x="0" y="3.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">✓</text></g>`
@@ -2601,6 +2603,24 @@
             }
           });
           el.mapPinsLayer.appendChild(g);
+
+          // Fit lozenge width precisely to actual rendered SVG text width
+          const fitPill = () => {
+            const txt = g.querySelector('.pin-label-txt');
+            const bg = g.querySelector('.pin-label-bg');
+            if (txt && bg && typeof txt.getComputedTextLength === 'function') {
+              const tw = txt.getComputedTextLength();
+              if (tw > 0) {
+                const pw = Math.max(116, Math.ceil(tw) + 22);
+                bg.setAttribute('width', pw);
+                bg.setAttribute('x', (-pw / 2).toFixed(1));
+              }
+            }
+          };
+          fitPill();
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(fitPill).catch(() => {});
+          }
         });
       }
 
