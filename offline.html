@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planet Guardians — Offline</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+      background: linear-gradient(180deg, #0b1824 0%, #0f2940 100%);
+      color: #ebf5fc;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      max-width: 420px;
+      background: #122638;
+      border: 1.5px solid #2a4d6c;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+    }
+    img {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+    }
+    p {
+      margin: 0 0 20px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #9bb7ca;
+    }
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      background: #2ec4a6;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 11px 22px;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.06); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img src="./icons/icon-192.png" alt="Planet Guardians Icon" />
+    <h1>Connection Needed</h1>
+    <p>Planet Guardians is an online adventure! Please reconnect to Wi-Fi or mobile data so we can sync the latest global biosphere missions.</p>
+    <button onclick="window.location.reload()">🔄 Try Reconnecting</button>
+  </div>
+</body>
+</html>
