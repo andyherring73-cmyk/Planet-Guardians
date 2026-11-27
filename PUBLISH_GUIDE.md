@@ -2,46 +2,48 @@
 
 Your `planet-guardians/` folder is now **100% ready for online hosting and Google Play packaging**.
 
-## What's Inside This Folder
+## What's Inside This Repository
 - `index.html` — The complete 6-biome game (with Explorer & Field Ops modes + Google Play Families Parental Gate)
 - `manifest.json` — Tells Android your game's title, icons, colors, and full-screen display mode
 - `sw.js` + `offline.html` — Online-first service worker with a friendly reconnect page if internet drops
-- `privacy.html` — Ready-to-host Privacy Policy (remember to add your email address near the bottom!)
+- `privacy.html` — Ready-to-host Privacy Policy (configured with `andyherring73@gmail.com`)
 - `icons/icon-512.png`, `icon-192.png`, `icon-maskable-512.png` — Full-bleed Android & PWA app icons
 - `store-assets/feature-graphic-1024x500.png` — Exact `1024×500` Google Play Store feature banner
+- `.nojekyll` — Tells GitHub Pages to serve `.well-known/` without Jekyll stripping dotfiles
 - `.well-known/assetlinks.json` — Template for hiding the browser address bar once you generate your Google Play package
 
 ---
 
-## Step 2: Put Your Game Online for Free (HTTPS)
+## Step 2: Turn On GitHub Pages (Free HTTPS)
 
-Before wrapping for Google Play, your game needs a public `https://` web address. Two super easy free choices:
-
-### Option A — Netlify Drop (Fastest, 30 seconds)
-1. Go to [https://app.netlify.com/drop](https://app.netlify.com/drop) (create a free account so you can update your site anytime).
-2. Drag and drop this entire `planet-guardians/` folder onto the page.
-3. Netlify instantly gives you a live HTTPS URL (like `https://planet-guardians.netlify.app`)!
-
-### Option B — GitHub Pages (Best for long-term updates)
-1. Push this folder to a public GitHub repository.
-2. In your repository on GitHub, go to **Settings → Pages → Build and deployment**, pick **Deploy from a branch (`main` / `/ (root)`)**, and click **Save**.
-3. Your live URL will appear in ~1 minute (`https://<your-username>.github.io/<repo-name>/`).
-
-> **Quick Reminder:** Before publishing to Google Play, open `privacy.html` and replace `[Add your support email before publishing...]` with your real contact email.
+1. Open your repository on GitHub: [https://github.com/andyherring73-cmyk/Planet-Guardians](https://github.com/andyherring73-cmyk/Planet-Guardians)
+2. Go to **Settings → Pages → Build and deployment**:
+   - **Source**: **Deploy from a branch**
+   - **Branch**: **`main`** and folder **`/ (root)`**
+   - Click **Save**.
+3. Wait ~1–2 minutes and refresh the Pages settings screen. Your live game URL will be:
+   `https://andyherring73-cmyk.github.io/Planet-Guardians/`
+   And your Privacy Policy URL will be:
+   `https://andyherring73-cmyk.github.io/Planet-Guardians/privacy.html`
 
 ---
 
 ## Step 3: Package for Google Play with PWABuilder (No Coding!)
 
 1. Go to [https://www.pwabuilder.com](https://www.pwabuilder.com).
-2. Paste your live HTTPS URL from Step 2 and click **Start**.
+2. Paste `https://andyherring73-cmyk.github.io/Planet-Guardians/` and click **Start**.
 3. Click **Package for Stores** → choose **Android (Google Play)** → **Generate Package**.
    - Keep **Trusted Web Activity (TWA)** selected.
-   - Choose a clean Package ID (for example: `com.yourname.planetguardians`).
+   - Choose a clean Package ID (for example: `com.andyherring.planetguardians`).
 4. Download the `.zip` file. Inside you'll find:
    - **`*.aab`** — This is the Android App Bundle you upload to Google Play.
    - **`signing.keystore`** & `signing-key-info.txt` — **Save these safely!** You'll need them if you ever rebuild the wrapper.
-   - **`assetlinks.json`** — Copy this into your `.well-known/assetlinks.json` file (and re-upload to your website). *Note: After uploading your `.aab` to Google Play, Google generates a Play App Signing SHA-256 fingerprint under **Play Console → Setup → App signing** — add that SHA-256 fingerprint into `.well-known/assetlinks.json` too so the browser URL bar disappears completely!*
+   - **`assetlinks.json`** — Replace `.well-known/assetlinks.json` with this file and push to GitHub. *Note: After uploading your `.aab` to Google Play, Google generates a Play App Signing SHA-256 fingerprint under **Play Console → Setup → App signing** — add that SHA-256 fingerprint into `assetlinks.json` too!*
+
+> **Important Tip for Hiding the Chrome URL Bar on GitHub Pages:**
+> Android always verifies Digital Asset Links at the **domain root** (`https://andyherring73-cmyk.github.io/.well-known/assetlinks.json`), not inside a subfolder like `/Planet-Guardians/.well-known/assetlinks.json`. To make the Chrome address bar disappear completely on Android:
+> - **Option 1 (Free on GitHub):** Create a tiny public repo named `andyherring73-cmyk.github.io` with GitHub Pages enabled (`main` / root) containing just `.nojekyll` and `.well-known/assetlinks.json`.
+> - **Option 2:** Connect a custom domain to `Planet-Guardians`, or host on Netlify/Cloudflare Pages where your repo sits at the site root automatically.
 
 ---
 
