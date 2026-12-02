@@ -955,11 +955,202 @@
     .pg-star-display { font-size: 1.9rem; letter-spacing: 6px; text-align: center; margin: 5px 0; }
     .pg-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 15px; flex-wrap: wrap; }
 
+    /* Threatened Species Spotlight Gallery (Learn More & Field Guide) */
+    .pg-species-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pg-species-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .pg-species-card {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+    }
+    .pg-species-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0b1824;
+      overflow: hidden;
+    }
+    .pg-species-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .pg-species-card:hover .pg-species-img-wrap img { transform: scale(1.04); }
+    .pg-iucn-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+    }
+    .pg-iucn-cr { background: rgba(220, 38, 38, 0.92); }
+    .pg-iucn-en { background: rgba(234, 88, 12, 0.92); }
+    .pg-iucn-vu { background: rgba(217, 119, 6, 0.92); }
+    .pg-iucn-nt { background: rgba(2, 132, 199, 0.92); }
+    .pg-species-body {
+      padding: 10px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .pg-species-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pg-species-body h4 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pg-species-sci {
+      font-size: 0.72rem;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .pg-species-body p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      line-height: 1.44;
+      color: var(--ink-muted);
+    }
+    .pg-species-credit {
+      margin-top: auto;
+      padding-top: 4px;
+      font-size: 0.67rem;
+      color: var(--ink-muted);
+      opacity: 0.75;
+    }
+    .pg-guide-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* 3-Tier Mission Level Selector */
+    .pg-level-section {
+      margin: 12px 0 4px;
+    }
+    .pg-level-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pg-level-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pg-level-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: var(--radius-md);
+      padding: 9px 8px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.14s ease;
+      text-align: center;
+    }
+    .pg-level-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .pg-level-btn.selected {
+      border-color: var(--accent);
+      background: rgba(46, 196, 166, 0.16);
+      box-shadow: 0 0 0 2px rgba(46, 196, 166, 0.22);
+    }
+    .pg-level-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+    .pg-level-btn strong { font-size: 0.82rem; font-family: var(--font-display); }
+    .pg-level-btn .lv-sub { font-size: 0.69rem; color: var(--ink-muted); font-weight: 600; }
+    .pg-level-btn .lv-stars { font-size: 0.78rem; color: var(--accent-amber); letter-spacing: 1px; }
+    .pg-level-mod-note {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 10px;
+    }
+    .pg-card-tiers {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .pg-tier-chip {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+    }
+    .pg-tier-chip.cleared {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(46, 196, 166, 0.12);
+    }
+
     @media (max-width: 720px) {
       .pg-header { padding: 8px 11px; }
       .pg-health-bar-track { width: 62px; }
       .pg-main { padding: 11px 10px 20px; }
       .pg-title-group p { display: none; }
+      .pg-level-picker { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1299,6 +1490,14 @@
       </div>
       <p id="briefIntro" style="margin:0;font-size:0.92rem;line-height:1.5;color:var(--ink);"></p>
       <div id="briefPerkBanner" class="pg-action-tip" style="display:none;"></div>
+      <div class="pg-level-section">
+        <div class="pg-level-label">
+          <span>🎯 Select Mission Level</span>
+          <span id="briefTierSummary" style="color:var(--ink-muted);font-weight:700;"></span>
+        </div>
+        <div class="pg-level-picker" id="briefLevelPicker"></div>
+        <div class="pg-level-mod-note" id="briefLevelNote"></div>
+      </div>
       <div class="pg-fact-box">
         <strong id="briefWhyHeading">🌎 Ecological Context</strong>
         <span id="briefWhy"></span>
@@ -1311,7 +1510,7 @@
         <button class="btn btn-outline-accent" id="briefLearnMoreBtn">🌍 Learn More (Real World)</button>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-soft" data-close="briefingModal">Cancel</button>
-          <button class="btn btn-green" id="startMissionBtn">🚀 Launch Mission</button>
+          <button class="btn btn-green" id="startMissionBtn">🚀 Launch Level 1</button>
         </div>
       </div>
     </div>
@@ -1347,8 +1546,9 @@
 
       <div class="pg-modal-actions" style="justify-content:space-between;">
         <button class="btn btn-blue" id="resultLearnMoreBtn">🌍 Learn More: Real-World Impact</button>
-        <div style="display:flex;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-soft" id="resultReplayBtn">🔄 Replay</button>
+          <button class="btn btn-amber" id="resultNextLevelBtn" style="display:none;">⚡ Next Level</button>
           <button class="btn btn-green" id="resultMapBtn">🗺️ Continue Story →</button>
         </div>
       </div>
@@ -1367,6 +1567,11 @@
         <button class="btn btn-soft btn-icon" data-close="learnMoreModal" aria-label="Close">✕</button>
       </div>
       <div class="pg-impact-stats" id="lmStats"></div>
+      <div class="pg-species-section-title">
+        <span>📸 Threatened Species Spotlight</span>
+        <span style="font-size:0.72rem;font-weight:700;color:var(--ink-muted);">IUCN Red List / Conservation Status</span>
+      </div>
+      <div class="pg-species-grid" id="lmSpecies"></div>
       <div class="pg-scenario-grid">
         <div class="pg-scenario-box">
           <h4>⚠️ What's Happening Right Now</h4>
@@ -2206,12 +2411,219 @@
       ];
 
       /* =========================================================
-         STATE MANAGEMENT (PERSISTENT STORY + CHARITY CHOICES + PLANET LOG)
+         THREATENED SPECIES SPOTLIGHT (16 HIGH-RES PORTRAITS)
+      ========================================================= */
+      const THREATENED_SPECIES = {
+        reef: [
+          {
+            name: 'Hawksbill Sea Turtle',
+            sci: 'Eretmochelys imbricata',
+            status: 'Critically Endangered',
+            cls: 'pg-iucn-cr',
+            img: './species/hawksbill_turtle.webp',
+            fact: 'Uses its narrow, bird-like beak to eat toxic sponges off coral reefs, keeping reef habitats healthy for thousands of fish species. Threatened by marine plastic, warming nesting sands, and historic shell trade.'
+          },
+          {
+            name: 'Staghorn Coral',
+            sci: 'Acropora cervicornis',
+            status: 'Critically Endangered',
+            cls: 'pg-iucn-cr',
+            img: './species/staghorn_coral.webp',
+            fact: 'Fast-growing branching reef builder that shelters juvenile fish and softens coastal storm waves. Marine heatwaves and ocean acidification have caused severe bleaching declines, making coral nurseries vital.'
+          }
+        ],
+        rainforest: [
+          {
+            name: 'Giant River Otter',
+            sci: 'Pteronura brasiliensis',
+            status: 'Endangered',
+            cls: 'pg-iucn-en',
+            img: './species/giant_otter.webp',
+            fact: 'South America’s apex freshwater predator, living in vocal family groups along clean Amazon rivers. Fewer than 5,000 remain in the wild due to deforestation, mercury runoff, and habitat fragmentation.'
+          },
+          {
+            name: 'Hyacinth Macaw',
+            sci: 'Anodorhynchus hyacinthinus',
+            status: 'Vulnerable',
+            cls: 'pg-iucn-vu',
+            img: './species/hyacinth_macaw.webp',
+            fact: 'The world’s largest flying parrot relies on towering native palm and manduvi trees to nest and disperse seeds across rainforest corridors. Community nest-box programs are helping wild flocks recover.'
+          }
+        ],
+        arctic: [
+          {
+            name: 'Polar Bear',
+            sci: 'Ursus maritimus',
+            status: 'Vulnerable',
+            cls: 'pg-iucn-vu',
+            img: './species/polar_bear.webp',
+            fact: 'Depends on seasonal Arctic sea ice as a hunting platform for seals. Rapid polar warming is shortening sea-ice seasons, making global clean-energy transitions essential for long-term survival.'
+          },
+          {
+            name: 'Atlantic Walrus',
+            sci: 'Odobenus rosmarus',
+            status: 'Vulnerable',
+            cls: 'pg-iucn-vu',
+            img: './species/walrus.webp',
+            fact: 'Uses floating pack ice to rest between dives for clams along shallow Arctic shelves. As summer sea ice retreats, massive haul-outs on narrow rocky shores increase stress and calf mortality.'
+          }
+        ],
+        savanna: [
+          {
+            name: 'African Savanna Elephant',
+            sci: 'Loxodonta africana',
+            status: 'Endangered',
+            cls: 'pg-iucn-en',
+            img: './species/savanna_elephant.webp',
+            fact: 'Ecosystem gardeners that open woodland trails, dig dry-season waterholes, and disperse giant seeds across hundreds of kilometers. Protected wildlife corridors and peaceful beehive fences cut human-elephant conflict.'
+          },
+          {
+            name: 'Grévy’s Zebra',
+            sci: 'Equus grevyi',
+            status: 'Endangered',
+            cls: 'pg-iucn-en',
+            img: './species/grevys_zebra.webp',
+            fact: 'Distinguished by fine narrow stripes and large rounded ears, fewer than 3,000 survive in Kenya and Ethiopia. Community-managed dryland springs and open grazing corridors are critical to their recovery.'
+          }
+        ],
+        mangrove: [
+          {
+            name: 'Royal Bengal Tiger',
+            sci: 'Panthera tigris tigris',
+            status: 'Endangered',
+            cls: 'pg-iucn-en',
+            img: './species/bengal_tiger.webp',
+            fact: 'The Sundarbans hosts the world’s only mangrove-adapted tiger population — strong swimmers navigating tidal creeks. Rising sea levels and coastal clearing threaten both tigers and neighboring fishing villages.'
+          },
+          {
+            name: 'Irrawaddy River Dolphin',
+            sci: 'Orcaella brevirostris',
+            status: 'Endangered',
+            cls: 'pg-iucn-en',
+            img: './species/irrawaddy_dolphin.webp',
+            fact: 'Inhabits brackish mangrove deltas and rivers across South and Southeast Asia. Healthy mangrove root nurseries replenish the fish they eat while fishing-gear sanctuaries protect them from accidental entanglement.',
+            credit: 'Photo: Stefan Brending / Wikimedia CC BY-SA'
+          }
+        ],
+        rewild: [
+          {
+            name: 'Atlantic Salmon',
+            sci: 'Salmo salar',
+            status: 'Near Threatened',
+            cls: 'pg-iucn-nt',
+            img: './species/atlantic_salmon.webp',
+            fact: 'Migrates thousands of kilometers from ocean feeding grounds back to exact natal mountain streams to spawn. Obsolete river dams blocked historic runs, but European dam removal and fish ladders are sparking rapid rebounds.'
+          },
+          {
+            name: 'Alpine Bearded Vulture',
+            sci: 'Gypaetus barbatus',
+            status: 'Near Threatened',
+            cls: 'pg-iucn-nt',
+            img: './species/bearded_vulture.webp',
+            fact: 'Once wiped out across the European Alps by 1913, this bone-eating alpine cleaner returned through a landmark international rewilding release program — proving coordinated habitat restoration works.'
+          }
+        ],
+        beaver: [
+          {
+            name: 'Grizzly Bear',
+            sci: 'Ursus arctos horribilis',
+            status: 'Threatened',
+            cls: 'pg-iucn-vu',
+            img: './species/grizzly_bear.webp',
+            fact: 'Roams western North American mountain valleys and river corridors, feeding on berries, roots, and trout. Connected beaver wetlands provide cool summer refuges and food webs even after severe western wildfire seasons.',
+            credit: 'Photo: Jean Beaufort / Public Domain CC0'
+          },
+          {
+            name: 'Oregon Spotted Frog',
+            sci: 'Rana pretiosa',
+            status: 'Vulnerable',
+            cls: 'pg-iucn-vu',
+            img: './species/spotted_frog.webp',
+            fact: 'The most aquatic native frog in the Pacific Northwest — vanished from over 70% of its historic range after wetlands were drained. Restored beaver ponds recreate the exact shallow sunlit marshes its egg masses need.',
+            credit: 'Photo: Ryan Munes / USFWS Public Domain'
+          }
+        ],
+        antarctica: [
+          {
+            name: 'Emperor Penguin',
+            sci: 'Aptenodytes forsteri',
+            status: 'Near Threatened',
+            cls: 'pg-iucn-nt',
+            img: './species/emperor_penguin.webp',
+            fact: 'Breeds on fast Antarctic sea ice during the harshest winter on Earth, relying on abundant Antarctic krill and silverfish to raise chicks. Early sea-ice breakup and concentrated krill fishing put colonies at growing risk.',
+            credit: 'Photo: Hannes Grobe / Wikimedia CC BY-SA'
+          },
+          {
+            name: 'Antarctic Blue Whale',
+            sci: 'Balaenoptera musculus intermedia',
+            status: 'Critically Endangered',
+            cls: 'pg-iucn-cr',
+            img: './species/blue_whale.webp',
+            fact: 'The largest animal ever to live on Earth — decimated by 20th-century whaling and still recovering slowly. Protecting Southern Ocean krill sanctuaries lets blue whales recover and supercharges the carbon-capturing whale pump.',
+            credit: 'Photo: NOAA Photo Library / Public Domain'
+          }
+        ]
+      };
+
+      /* =========================================================
+         3-TIER MISSION LEVEL METADATA
+      ========================================================= */
+      const LEVEL_TIERS = {
+        1: { name: 'Level 1', subtitle: 'Field Rescue', badge: '🌱 Standard' },
+        2: { name: 'Level 2', subtitle: 'Crisis Surge', badge: '⚡ Escalation' },
+        3: { name: 'Level 3', subtitle: 'Master Guardian', badge: '🏆 Master' }
+      };
+
+      const LEVEL_MOD_NOTES = {
+        reef: {
+          1: 'Standard reef cleanup: recycle debris and free 3 entangled sea turtles.',
+          2: 'Escalation: +4 extra plastics, 4 sea turtles to rescue, faster jellyfish currents & tighter timer.',
+          3: 'Master Guardian: +8 plastics, 5 entangled turtles, dense jellyfish swarms & rapid gyre drift!'
+        },
+        rainforest: {
+          1: 'Standard canopy mission: cool scorched patches and connect a 100% West-to-East corridor.',
+          2: 'Escalation: +2 extra scorched dry zones, tighter timer & longer rain cloud recharge.',
+          3: 'Master Guardian: +4 scorched zones, rapid drought clock & 4 pollinator tree combos for 3 stars!'
+        },
+        arctic: {
+          1: 'Standard albedo bridge: deploy wind turbines and refreeze all 5 sea-ice floes.',
+          2: 'Escalation: thinner starting ice, faster smog clouds & 25% faster solar melt rate.',
+          3: 'Master Guardian: peak heatwave — extra smog wave, 50% faster melt & fragile 10% starting floes!'
+        },
+        savanna: {
+          1: 'Standard Great Migration: clear 6 corridor stations and guide the herd to the Emerald Oasis.',
+          2: 'Escalation: 7 corridor stations (extra snare/debris obstacle) & 20% faster dry-season thirst drain.',
+          3: 'Master Guardian: 8 stations across extreme drought — clear obstacles fast & time every rain cloud!'
+        },
+        mangrove: {
+          1: 'Standard monsoon defense: grow 7+ mangroves along mudflats to absorb storm surges.',
+          2: 'Escalation: 20% stronger cyclone surges, faster waves & 8 mangroves required.',
+          3: 'Master Guardian: Category-4 storm surge (+38% wave force), 9 mangroves & 4 dense barriers for 3★!'
+        },
+        rewild: {
+          1: 'Standard green valley retrofit: cool the city, build 4 solar roofs, 2 parks, bridge & fish ladder.',
+          2: 'Escalation: hotter 36.8°C heatwave, faster smog clouds & 3⚡ cost for bridge/fish ladder.',
+          3: 'Master Guardian: extreme 38.2°C heat dome, extra smog waves & 4⚡ wildlife infrastructure builds!'
+        },
+        beaver: {
+          1: 'Standard watershed firebreak: build 5+ Beaver Dams along Rockies creeks to fizzle wildfire embers.',
+          2: 'Escalation: hotter winds (+18% faster ember waves) & 6 Beaver Dams required to stabilize the valley.',
+          3: 'Master Guardian: red-flag wildfire gale! Build 7 Beaver Dams (3+ Lush Ponds for 3★) against dense embers!'
+        },
+        antarctica: {
+          1: 'Standard MPA patrol: shield krill swarms with buoys, redirect trawlers & hit 100% Sanctuary.',
+          2: 'Escalation: 22% faster krill trawlers, up to 4 concurrent boats & tighter winter freeze clock.',
+          3: 'Master Guardian: industrial fleet surge! Faster trawlers, brisk krill drift & rapid Whale Pump blooms!'
+        }
+      };
+
+      /* =========================================================
+         STATE MANAGEMENT (PERSISTENT STORY + 3 LEVELS + CHARITY CHOICES)
       ========================================================= */
       const STORAGE_KEY = 'planet_guardians_campaign_v3';
       let state = {
         mode: 'fieldops',
-        completed: {},       // { missionId: { stars, quizDone } }
+        completed: {},       // { missionId: { stars, quizDone, levels: { 1: s1, 2: s2, 3: s3 } } }
         charityChoices: {},  // { missionId: choiceId }
         planetLog: [],       // [{ tag, text }]
         trust: 100,
@@ -2227,6 +2639,20 @@
         ];
       }
 
+      function normalizeCompleted(compMap) {
+        const out = {};
+        if (!compMap || typeof compMap !== 'object') return out;
+        Object.keys(compMap).forEach((id) => {
+          const entry = compMap[id];
+          if (!entry || typeof entry !== 'object') return;
+          const levels = Object.assign({ 1: 0, 2: 0, 3: 0 }, entry.levels || {});
+          if (!levels[1] && entry.stars > 0) levels[1] = entry.stars;
+          const maxTierStars = Math.max(levels[1] || 0, levels[2] || 0, levels[3] || 0, entry.stars || 0);
+          out[id] = { stars: maxTierStars, quizDone: !!entry.quizDone, levels };
+        });
+        return out;
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -2235,7 +2661,7 @@
             if (parsed && typeof parsed === 'object') {
               state = {
                 mode: parsed.mode === 'explorer' ? 'explorer' : 'fieldops',
-                completed: parsed.completed || {},
+                completed: normalizeCompleted(parsed.completed),
                 charityChoices: parsed.charityChoices || {},
                 planetLog: Array.isArray(parsed.planetLog) && parsed.planetLog.length ? parsed.planetLog : getDefaultLog(),
                 trust: typeof parsed.trust === 'number' ? parsed.trust : 100,
@@ -2259,8 +2685,22 @@
       }
 
       function isExplorer() { return state.mode === 'explorer'; }
+      function getMissionLevels(missionId) {
+        const c = state.completed[missionId];
+        return c && c.levels ? c.levels : { 1: 0, 2: 0, 3: 0 };
+      }
+      function getMissionStars(missionId) {
+        const lv = getMissionLevels(missionId);
+        return (lv[1] || 0) + (lv[2] || 0) + (lv[3] || 0);
+      }
+      function getUnlockedLevel(missionId) {
+        const lv = getMissionLevels(missionId);
+        if (lv[2] > 0) return 3;
+        if (lv[1] > 0) return 2;
+        return 1;
+      }
       function getPlanetHealth() { return Math.round((Object.keys(state.completed).length / MISSIONS.length) * 100); }
-      function getTotalStars() { return Object.values(state.completed).reduce((s, it) => s + (it.stars || 0), 0); }
+      function getTotalStars() { return MISSIONS.reduce((sum, m) => sum + getMissionStars(m.id), 0); }
 
       // Next story mission in sequence that isn't yet completed
       function getNextStoryMission() {
@@ -2354,6 +2794,9 @@
         briefTitle: document.getElementById('briefTitle'),
         briefIntro: document.getElementById('briefIntro'),
         briefPerkBanner: document.getElementById('briefPerkBanner'),
+        briefTierSummary: document.getElementById('briefTierSummary'),
+        briefLevelPicker: document.getElementById('briefLevelPicker'),
+        briefLevelNote: document.getElementById('briefLevelNote'),
         briefWhyHeading: document.getElementById('briefWhyHeading'),
         briefWhy: document.getElementById('briefWhy'),
         briefHow: document.getElementById('briefHow'),
@@ -2375,6 +2818,7 @@
         actionTipText: document.getElementById('actionTipText'),
         resultLearnMoreBtn: document.getElementById('resultLearnMoreBtn'),
         resultReplayBtn: document.getElementById('resultReplayBtn'),
+        resultNextLevelBtn: document.getElementById('resultNextLevelBtn'),
         resultMapBtn: document.getElementById('resultMapBtn'),
 
         learnMoreModal: document.getElementById('learnMoreModal'),
@@ -2382,6 +2826,7 @@
         lmTitle: document.getElementById('lmTitle'),
         lmSubtitle: document.getElementById('lmSubtitle'),
         lmStats: document.getElementById('lmStats'),
+        lmSpecies: document.getElementById('lmSpecies'),
         lmCrisis: document.getElementById('lmCrisis'),
         lmSolutions: document.getElementById('lmSolutions'),
         lmActionHeading: document.getElementById('lmActionHeading'),
@@ -2397,6 +2842,7 @@
       };
 
       let selectedMission = null;
+      let selectedLevel = 1;
       let activeCharityMission = null;
       let activeEngine = null;
       let rafId = null;
@@ -2471,7 +2917,7 @@
 
         el.planetHealthFill.style.width = `${health}%`;
         el.planetHealthPct.textContent = `${health}%`;
-        el.totalStars.textContent = `${stars} / ${MISSIONS.length * 3}`;
+        el.totalStars.textContent = `${stars} / ${MISSIONS.length * 9}`;
         el.communityTrustPill.textContent = `🤝 Partner Trust: ${state.trust}%`;
 
         // Latest live planet update ticker
@@ -2489,8 +2935,8 @@
             ? 'Planet Health 100% — Every Biome Connected & Thriving!'
             : 'All 8 Planetary Biomes Restored — Global Resilience 100%';
           el.statusMessage.textContent = exp
-            ? 'You answered every eco-charity call on every continent! Replay missions for all 24 stars or explore any Real-World Impact guide.'
-            : 'The interconnected biosphere has stabilized across all 8 biomes from Pacific coral reefs to the Rockies and Antarctica. Inspect any Real-World Impact dossier to explore real conservation action.';
+            ? `You answered every eco-charity call on every continent! Challenge Levels 2 & 3 across every biome to earn all ${MISSIONS.length * 9} stars!`
+            : `All 8 biomes are restored! Push deeper into Crisis Surge (Level 2) and Master Guardian (Level 3) tiers to reach all ${MISSIONS.length * 9} stars, or explore any Threatened Species dossier.`;
           el.celebrateBtn.style.display = 'inline-flex';
         } else {
           el.chapterTag.textContent = `${nextM.chapterName} (${doneCount}/${MISSIONS.length} Biomes Restored)`;
@@ -2631,6 +3077,9 @@
 
         MISSIONS.forEach((m) => {
           const comp = state.completed[m.id];
+          const lv = getMissionLevels(m.id);
+          const mStars = getMissionStars(m.id);
+          const unlockedLv = getUnlockedLevel(m.id);
           const perk = getMissionPerk(m.id);
           const isNext = nextM && nextM.id === m.id;
           const card = document.createElement('article');
@@ -2638,20 +3087,31 @@
           const bBg = exp ? m.explorerBadgeBg : m.badgeBg;
           const bCol = exp ? m.explorerBadgeColor : m.badgeColor;
 
+          const tierHtml = [1, 2, 3].map((t) => {
+            const s = lv[t] || 0;
+            const locked = t > unlockedLv;
+            return `<span class="pg-tier-chip ${s > 0 ? 'cleared' : ''}">${locked ? `🔒 Lv.${t}` : `Lv.${t} ${s > 0 ? '★'.repeat(s) : '•••'}`}</span>`;
+          }).join('');
+
+          const playLabel = !comp && !perk
+            ? 'Answer Charity'
+            : (lv[3] > 0 ? '🏆 Mastered • Play' : (lv[2] > 0 ? 'Play Level 3' : (lv[1] > 0 ? 'Play Level 2' : 'Launch Level 1')));
+
           card.innerHTML = `
             <div class="pg-card-top">
               <span class="pg-biome-badge" style="background:${bBg};color:${bCol};">Ch.${m.chapter} • ${exp ? m.explorerBiome : m.biomeLabel}</span>
-              <span class="pg-card-stars" style="color:var(--accent-amber);">${renderStarsStr(comp ? comp.stars : 0)}</span>
+              <span class="pg-card-stars" style="color:var(--accent-amber);font-size:0.8rem;font-weight:800;letter-spacing:0;">⭐ ${mStars}/9</span>
             </div>
             <h3>${m.icon} ${exp ? m.explorerTitle : m.title}</h3>
             <div class="pg-region-sub">📍 ${m.region}${exp ? '' : ` • ${m.coords}`}</div>
             <p>${exp ? m.explorerDesc : m.fieldOpsDesc}</p>
+            <div class="pg-card-tiers">${tierHtml}</div>
             <div class="pg-charity-chip">
               <span>${m.charity.icon} ${m.charity.org}</span>
               <span style="color:${perk ? 'var(--accent)' : 'var(--accent-blue)'};">${perk ? '✓ Partnered' : '📩 Dispatch'}</span>
             </div>
             <div class="pg-card-actions">
-              <button class="btn btn-green" data-play="${m.id}">${comp ? 'Replay' : (perk ? 'Launch Mission' : 'Answer Charity')}</button>
+              <button class="btn btn-green" data-play="${m.id}">${playLabel}</button>
               <button class="btn btn-soft" data-learn="${m.id}">🌍 Learn More</button>
             </div>
           `;
@@ -2776,13 +3236,16 @@
           const unlocked = !!state.completed[m.id];
           const bBg = exp ? m.explorerBadgeBg : m.badgeBg;
           const bCol = exp ? m.explorerBadgeColor : m.badgeColor;
-          m.guideCards.forEach((c) => {
+          const spList = THREATENED_SPECIES[m.id] || [];
+          m.guideCards.forEach((c, idx) => {
+            const sp = spList[idx] || null;
             const div = document.createElement('div');
             div.className = `pg-guide-card ${unlocked ? '' : 'locked'}`;
             div.innerHTML = unlocked
               ? `
+                ${sp ? `<img class="pg-guide-thumb" src="${sp.img}" alt="${c.name}" loading="lazy" />` : ''}
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <span style="font-size:1.75rem;">${c.emoji}</span>
+                  <span style="font-size:1.45rem;">${c.emoji}</span>
                   <span class="pg-biome-badge" style="background:${bBg};color:${bCol};font-size:0.67rem;">${m.biomeLabel}</span>
                 </div>
                 <h4>${c.name}</h4>
@@ -2811,6 +3274,25 @@
         el.lmStats.innerHTML = rw.stats.map((s) => `
           <div class="pg-impact-stat"><div class="num">${s.num}</div><div class="lbl">${s.lbl}</div></div>
         `).join('');
+
+        const spList = THREATENED_SPECIES[mission.id] || [];
+        el.lmSpecies.innerHTML = spList.map((sp) => `
+          <article class="pg-species-card">
+            <div class="pg-species-img-wrap">
+              <img src="${sp.img}" alt="${sp.name} (${sp.sci})" loading="lazy" />
+              <span class="pg-iucn-badge ${sp.cls}">${sp.status}</span>
+            </div>
+            <div class="pg-species-body">
+              <div class="pg-species-head">
+                <h4>${sp.name}</h4>
+                <span class="pg-species-sci">${sp.sci}</span>
+              </div>
+              <p>${sp.fact}</p>
+              ${sp.credit ? `<div class="pg-species-credit">${sp.credit}</div>` : ''}
+            </div>
+          </article>
+        `).join('');
+
         el.lmCrisis.textContent = exp ? rw.crisisExplorer : rw.crisisFieldOps;
         el.lmSolutions.textContent = rw.solutions;
         el.lmActionHeading.textContent = exp ? '🌟 How Kids & Families Can Help' : '🤝 Personal & Community Action';
@@ -2853,8 +3335,54 @@
         });
       });
 
-      function openBriefing(mission) {
+      function renderBriefingLevels(mission) {
+        const lv = getMissionLevels(mission.id);
+        const unlockedLv = getUnlockedLevel(mission.id);
+        const mStars = getMissionStars(mission.id);
+        el.briefTierSummary.textContent = `⭐ ${mStars}/9 Biome Stars`;
+        el.briefLevelPicker.innerHTML = '';
+
+        [1, 2, 3].forEach((tier) => {
+          const meta = LEVEL_TIERS[tier];
+          const stars = lv[tier] || 0;
+          const locked = tier > unlockedLv;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pg-level-btn ${selectedLevel === tier ? 'selected' : ''}`;
+          btn.disabled = locked;
+          btn.innerHTML = `
+            <strong>${locked ? '🔒 ' : ''}${meta.name}</strong>
+            <span class="lv-sub">${meta.subtitle}</span>
+            <span class="lv-stars">${locked ? `Beat Lv.${tier - 1}` : renderStarsStr(stars)}</span>
+          `;
+          btn.addEventListener('click', () => {
+            AudioFX.click();
+            selectedLevel = tier;
+            renderBriefingLevels(mission);
+          });
+          el.briefLevelPicker.appendChild(btn);
+        });
+
+        const noteMap = LEVEL_MOD_NOTES[mission.id] || {};
+        const tierMeta = LEVEL_TIERS[selectedLevel];
+        el.briefLevelNote.innerHTML = `<strong>${tierMeta.badge} • ${tierMeta.name} (${tierMeta.subtitle}):</strong> ${noteMap[selectedLevel] || ''}`;
+        el.startMissionBtn.textContent = `🚀 Launch ${tierMeta.name}`;
+      }
+
+      function openBriefing(mission, preferredLevel = null) {
         selectedMission = mission;
+        const unlockedLv = getUnlockedLevel(mission.id);
+        const lv = getMissionLevels(mission.id);
+        if (preferredLevel && preferredLevel <= unlockedLv) {
+          selectedLevel = preferredLevel;
+        } else if (lv[1] > 0 && !lv[2] && unlockedLv >= 2) {
+          selectedLevel = 2;
+        } else if (lv[2] > 0 && !lv[3] && unlockedLv >= 3) {
+          selectedLevel = 3;
+        } else {
+          selectedLevel = 1;
+        }
+
         const exp = isExplorer();
         const perk = getMissionPerk(mission.id);
         el.briefBiomePill.textContent = `Ch.${mission.chapter} • ${exp ? mission.explorerBiome : mission.biomeLabel}`;
@@ -2870,6 +3398,7 @@
           el.briefPerkBanner.style.display = 'none';
         }
 
+        renderBriefingLevels(mission);
         el.briefWhyHeading.textContent = exp ? '🌎 Why This Ecosystem Matters' : '🔬 Ecological Mechanism & Real-World Stakes';
         el.briefWhy.textContent = exp ? mission.explorerWhy : mission.fieldOpsWhy;
         el.briefHow.textContent = exp ? mission.explorerHow : mission.fieldOpsHow;
@@ -2895,7 +3424,7 @@
           el.celTitle.textContent = isExplorer() ? 'Official Planet Guardian!' : 'Living Earth Network Restored!';
           el.celBody.textContent = isExplorer()
             ? 'You partnered with all 8 eco-charities on every continent and restored every single ecosystem — from Pacific coral reefs to the Amazon, Arctic, Savanna, Mangroves, Alpine Green Cities, Rockies Beaver Wetlands, and Antarctica!'
-            : 'All 8 interconnected planetary biomes across every continent are thriving at 100% biosphere resilience. Explore any Learn More dossier to connect this journey with real-world conservation initiatives.';
+            : 'All 8 interconnected planetary biomes across every continent are thriving at 100% biosphere resilience. Challenge Levels 2 & 3 across every biome or explore any Threatened Species dossier!';
           openModal(el.celebrationModal);
           return;
         }
@@ -2911,19 +3440,21 @@
         }
       }
 
-      function startMission(mission) {
+      function startMission(mission, level = 1) {
         closeModal(el.briefingModal);
         closeModal(el.charityModal);
         closeModal(el.resultModal);
         stopActiveGame();
         selectedMission = mission;
+        selectedLevel = Math.max(1, Math.min(3, level || 1));
+        const tierMeta = LEVEL_TIERS[selectedLevel];
         const exp = isExplorer();
         const perkId = state.charityChoices[mission.id] || null;
 
         el.mapView.classList.add('hidden');
         el.gameArena.classList.add('active');
         el.arenaMissionTitle.textContent = `${mission.icon} ${exp ? mission.explorerTitle : mission.title}`;
-        el.arenaMissionGoal.textContent = `${mission.region} • ${exp ? 'Explorer Mode' : 'Field Ops Mode'}`;
+        el.arenaMissionGoal.textContent = `${tierMeta.badge} ${tierMeta.name}: ${tierMeta.subtitle} • ${mission.region} • ${exp ? 'Explorer' : 'Field Ops'}`;
         el.arenaTipText.textContent = exp ? mission.explorerTip : mission.fieldOpsTip;
         el.arenaTools.innerHTML = '';
         el.arenaStats.innerHTML = '';
@@ -2939,7 +3470,7 @@
           setTip(text) { el.arenaTipText.textContent = text; },
           finish({ won, stars, summary }) {
             stopActiveGame();
-            showMissionResult(mission, won, stars, summary);
+            showMissionResult(mission, won, stars, summary, selectedLevel);
           }
         };
 
@@ -2954,7 +3485,7 @@
           antarctica: createAntarcticaGame
         };
 
-        activeEngine = engineMap[mission.id](state.mode, perkId);
+        activeEngine = engineMap[mission.id](state.mode, perkId, selectedLevel);
         activeEngine.init(el.canvas, callbacks);
 
         lastTs = performance.now();
@@ -2970,32 +3501,52 @@
         rafId = requestAnimationFrame(loop);
       }
 
-      function showMissionResult(mission, won, stars, summary) {
+      function showMissionResult(mission, won, stars, summary, level = 1) {
         const exp = isExplorer();
         const quizData = exp ? mission.quiz.explorer : mission.quiz.fieldops;
+        const tierMeta = LEVEL_TIERS[level] || LEVEL_TIERS[1];
 
         if (won) {
           AudioFX.win();
           const firstTime = !state.completed[mission.id];
-          const prev = state.completed[mission.id];
+          const prev = state.completed[mission.id] || { stars: 0, quizDone: false, levels: { 1: 0, 2: 0, 3: 0 } };
+          const prevLevels = Object.assign({ 1: 0, 2: 0, 3: 0 }, prev.levels || {});
+          const firstTimeThisLevel = !(prevLevels[level] > 0);
+          prevLevels[level] = Math.max(stars, prevLevels[level] || 0);
           state.completed[mission.id] = {
-            stars: Math.max(stars, prev ? prev.stars : 0),
-            quizDone: prev ? prev.quizDone : false
+            stars: Math.max(stars, prev.stars || 0, prevLevels[1], prevLevels[2], prevLevels[3]),
+            quizDone: !!prev.quizDone,
+            levels: prevLevels
           };
           if (firstTime) {
             addPlanetLog(`BIOME RESTORED (${getPlanetHealth()}%)`, mission.planetRipple);
+          } else if (firstTimeThisLevel && level === 3) {
+            addPlanetLog(`MASTER GUARDIAN 🏆`, `Mastered Level 3 in ${mission.title} (${mission.region})!`);
+          } else if (firstTimeThisLevel && level === 2) {
+            addPlanetLog(`LEVEL 2 CLEARED ⚡`, `Overcame Crisis Surge in ${mission.title} — Master Guardian Level 3 unlocked!`);
           } else {
             saveState();
           }
           refreshHomeUI();
 
-          el.resultTitle.textContent = `🎉 ${exp ? mission.explorerTitle : mission.title} Complete!`;
+          el.resultTitle.textContent = `🎉 ${exp ? mission.explorerTitle : mission.title} — ${tierMeta.name} Complete!`;
           el.resultStars.textContent = renderStarsStr(stars);
           el.resultStars.style.color = 'var(--accent-amber)';
           el.resultSummary.textContent = summary;
 
+          if (level < 3) {
+            const nextMeta = LEVEL_TIERS[level + 1];
+            el.resultNextLevelBtn.style.display = 'inline-flex';
+            el.resultNextLevelBtn.textContent = `⚡ Play ${nextMeta.name} (${nextMeta.subtitle})`;
+            el.resultNextLevelBtn.onclick = () => { AudioFX.click(); startMission(mission, level + 1); };
+          } else {
+            el.resultNextLevelBtn.style.display = 'none';
+          }
+
           el.resultPlanetUpdate.style.display = 'block';
-          el.resultPlanetUpdateText.textContent = `${mission.planetRipple} Global Biosphere Health is now ${getPlanetHealth()}%!`;
+          el.resultPlanetUpdateText.textContent = level === 3
+            ? `🏆 Master Guardian status earned in ${mission.region}! ${mission.planetRipple}`
+            : `${mission.planetRipple} Global Biosphere Health is now ${getPlanetHealth()}% (${tierMeta.name} cleared — ${level < 3 ? `Level ${level + 1} unlocked!` : 'All tiers mastered!'})`;
 
           el.quizSection.style.display = 'block';
           el.quizHeading.textContent = exp ? '🧠 Bonus Eco-Ranger Quiz' : '🔬 Field Debrief Check';
@@ -3035,9 +3586,10 @@
           });
         } else {
           AudioFX.fail();
-          el.resultTitle.textContent = exp ? '🌊 Almost There, Eco-Ranger!' : '⚠️ Intervention Threshold Not Met';
+          el.resultTitle.textContent = exp ? `🌊 Almost There (${tierMeta.name})!` : `⚠️ ${tierMeta.name} Threshold Not Met`;
           el.resultStars.textContent = '☆☆☆';
           el.resultSummary.textContent = summary;
+          el.resultNextLevelBtn.style.display = 'none';
           el.resultPlanetUpdate.style.display = 'none';
           el.quizSection.style.display = 'none';
           el.resultActionTip.style.display = 'none';
@@ -3148,15 +3700,17 @@
       /* =========================================================
          MINI-GAME 1: PACIFIC CORAL REEF
       ========================================================= */
-      function createReefGame(mode, perkId) {
+      function createReefGame(mode, perkId, level = 1) {
         const realistic = mode === 'fieldops';
+        const extra = Math.max(0, level - 1);
         const W = 800, H = 480;
         let canvas, cb;
         let sub = { x: 140, y: 240, dir: 1, stun: 0, propAngle: 0 };
         let pointerTarget = null, keys = {}, trash = [], turtles = [], jellies = [], bubbles = [], fish = [], popups = [];
         let collected = 0;
-        const targetTrash = (realistic ? 16 : 12) - (perkId === 'reef_boom' ? 3 : 0);
-        let rescued = 0, timeLeft = (realistic ? 55 : 70) + (perkId === 'reef_boom' ? 15 : 0);
+        const targetTrash = (realistic ? 16 : 12) + extra * 4 - (perkId === 'reef_boom' ? 3 : 0);
+        const targetTurtles = 3 + extra;
+        let rescued = 0, timeLeft = (realistic ? 55 : 70) - extra * 3 + (perkId === 'reef_boom' ? 15 : 0);
         const scoopRadius = perkId === 'reef_sonar' ? 54 : 42;
         const baseSpeed = perkId === 'reef_sonar' ? 360 : 295;
         let bumps = 0, time = 0, finished = false, spawnTimer = 0;
@@ -3164,23 +3718,24 @@
 
         function spawnTrashItem(fromRight = false) {
           const types = ['bottle', 'bag', 'rings'];
-          trash.push({ x: fromRight ? W + 25 : 220 + Math.random() * (W - 260), y: 64 + Math.random() * (H - 165), vx: -((realistic ? 38 : 25) + Math.random() * 24), bob: Math.random() * 6, type: types[Math.floor(Math.random() * 3)] });
+          trash.push({ x: fromRight ? W + 25 : 220 + Math.random() * (W - 260), y: 64 + Math.random() * (H - 165), vx: -((realistic ? 38 : 25) + extra * 9 + Math.random() * 24), bob: Math.random() * 6, type: types[Math.floor(Math.random() * 3)] });
         }
         function onPointerMove(e) { pointerTarget = getCanvasPoint(canvas, e); }
         function onPointerDown(e) { pointerTarget = getCanvasPoint(canvas, e); }
         function onKeyDown(e) { keys[e.key.toLowerCase()] = true; if (['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase())) e.preventDefault(); pointerTarget = null; }
         function onKeyUp(e) { keys[e.key.toLowerCase()] = false; }
         function updateHUD() {
-          const clarity = Math.round(45 + ((collected / targetTrash) * 0.7 + (rescued / 3) * 0.3) * 55);
-          cb.setStats(realistic ? [`♻️ Debris: ${collected}/${targetTrash}`, `🐢 Freed: ${rescued}/3`, `🌊 Clarity: ${clarity}%`, `⏱️ ${Math.ceil(timeLeft)}s`] : [`♻️ Plastic: ${collected}/${targetTrash}`, `🐢 Turtles: ${rescued}/3`, `⏱️ ${Math.ceil(timeLeft)}s`]);
+          const clarity = Math.round(45 + ((collected / targetTrash) * 0.7 + (rescued / targetTurtles) * 0.3) * 55);
+          cb.setStats(realistic ? [`♻️ Debris: ${collected}/${targetTrash}`, `🐢 Freed: ${rescued}/${targetTurtles}`, `🌊 Clarity: ${clarity}%`, `⏱️ ${Math.ceil(timeLeft)}s`] : [`♻️ Plastic: ${collected}/${targetTrash}`, `🐢 Turtles: ${rescued}/${targetTurtles}`, `⏱️ ${Math.ceil(timeLeft)}s`]);
         }
 
         return {
           init(c, callbacks) {
             canvas = c; cb = callbacks;
-            for (let i = 0; i < 9; i++) spawnTrashItem(false);
-            for (let i = 0; i < 3; i++) turtles.push({ x: 330 + i * 175, y: 120 + (i % 2) * 165, freed: false, vx: 0, phase: i * 1.4 });
-            for (let i = 0; i < (realistic ? 5 : 3); i++) jellies.push({ x: 245 + i * 120, y: 110 + (i % 2) * 175, baseY: 115 + (i % 2) * 170, phase: i * 1.6, speed: realistic ? 1.15 : 0.8 });
+            for (let i = 0; i < 9 + extra * 2; i++) spawnTrashItem(false);
+            for (let i = 0; i < targetTurtles; i++) turtles.push({ x: 260 + i * Math.floor(440 / Math.max(1, targetTurtles - 1)), y: 112 + (i % 2) * 172, freed: false, vx: 0, phase: i * 1.4 });
+            const jellyCount = (realistic ? 5 : 3) + extra;
+            for (let i = 0; i < jellyCount; i++) jellies.push({ x: 215 + i * Math.floor(510 / jellyCount), y: 110 + (i % 2) * 175, baseY: 115 + (i % 2) * 170, phase: i * 1.6, speed: (realistic ? 1.15 : 0.8) + extra * 0.22 });
             for (let i = 0; i < 26; i++) bubbles.push({ x: Math.random() * W, y: Math.random() * H, r: 1.8 + Math.random() * 3.4, sp: 16 + Math.random() * 24 });
             for (let i = 0; i < 14; i++) fish.push({ x: Math.random() * W, y: 70 + Math.random() * 290, sp: 24 + Math.random() * 30, c: ['#ffd166','#ff8fab','#72efdd','#fca311'][i % 4], size: 7 + Math.random() * 5 });
             cb.setTools(`<span style="font-size:0.81rem;font-weight:700;color:var(--ink-muted);">🕹️ Steer with cursor/touch or Arrow/WASD keys${perkId ? ' • ✨ Partner Bonus Active' : ''}</span>`);
@@ -3205,7 +3760,7 @@
             sub.x = Math.max(42, Math.min(W - 42, sub.x)); sub.y = Math.max(52, Math.min(H - 86, sub.y));
 
             spawnTimer += dt;
-            if (spawnTimer > 1.5 && trash.length < 11 && collected + trash.length < targetTrash + 4) { spawnTrashItem(true); spawnTimer = 0; }
+            if (spawnTimer > Math.max(0.85, 1.5 - extra * 0.25) && trash.length < 11 + extra * 2 && collected + trash.length < targetTrash + 4) { spawnTrashItem(true); spawnTimer = 0; }
             for (let i = trash.length - 1; i >= 0; i--) {
               const t = trash[i]; t.x += t.vx * dt; t.bob += dt * 2.5; const ty = t.y + Math.sin(t.bob) * 8;
               if (t.x < -30) { t.x = W + 25; t.y = 64 + Math.random() * (H - 165); }
@@ -3234,16 +3789,16 @@
             fish.forEach((f) => { f.x += f.sp * dt; if (f.x > W + 30) { f.x = -30; f.y = 70 + Math.random() * 290; } });
             for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 26 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
 
-            if (collected >= targetTrash && rescued >= 3) {
+            if (collected >= targetTrash && rescued >= targetTurtles) {
               finished = true;
-              cb.finish({ won: true, stars: timeLeft >= 16 && bumps <= 1 ? 3 : timeLeft >= 8 ? 2 : 1, summary: `Removed ${collected} marine plastics and freed all 3 green sea turtles!` });
+              cb.finish({ won: true, stars: timeLeft >= 14 && bumps <= 1 ? 3 : timeLeft >= 6 ? 2 : 1, summary: `Level ${level}: Removed ${collected} marine plastics and freed all ${targetTurtles} sea turtles!` });
             } else if (timeLeft <= 0) {
               finished = true;
-              cb.finish({ won: false, stars: 0, summary: `Collected ${collected}/${targetTrash} plastics and freed ${rescued}/3 turtles. Try again!` });
+              cb.finish({ won: false, stars: 0, summary: `Collected ${collected}/${targetTrash} plastics and freed ${rescued}/${targetTurtles} turtles. Try again!` });
             } else updateHUD();
           },
           draw(ctx) {
-            const progress = Math.min(1, (collected / targetTrash) * 0.7 + (rescued / 3) * 0.3);
+            const progress = Math.min(1, (collected / targetTrash) * 0.7 + (rescued / targetTurtles) * 0.3);
             const grad = ctx.createLinearGradient(0, 0, 0, H);
             grad.addColorStop(0, realistic ? (progress > 0.55 ? '#167ba8' : '#165e7e') : (progress > 0.55 ? '#26b6e0' : '#2a8eb8'));
             grad.addColorStop(1, realistic ? '#07243a' : '#0e5a85');
@@ -3347,12 +3902,13 @@
       /* =========================================================
          MINI-GAME 2: AMAZON CANOPY CORRIDOR
       ========================================================= */
-      function createRainforestGame(mode, perkId) {
+      function createRainforestGame(mode, perkId, level = 1) {
         const realistic = mode === 'fieldops';
+        const extra = Math.max(0, level - 1);
         const W = 800, H = 480, COLS = 6, ROWS = 4, GRID_X = 118, GRID_Y = 76, CELL_W = 94, CELL_H = 86;
         let canvas, cb, grid = [], tool = 'tree';
-        let drops = (realistic ? 36 : 48) + (perkId === 'rain_seeds' ? 24 : 0);
-        let rainCooldown = 0, timeLeft = realistic ? 65 : 80, time = 0, bioScore = 0, combos = 0, connected = false, finished = false;
+        let drops = (realistic ? 36 : 48) - extra * 3 + (perkId === 'rain_seeds' ? 24 : 0);
+        let rainCooldown = 0, timeLeft = (realistic ? 65 : 80) - extra * 6, time = 0, bioScore = 0, combos = 0, connected = false, finished = false;
         let sunOrbs = [], popups = [], wildlifeParade = null;
 
         function initGrid() {
@@ -3360,9 +3916,11 @@
           for (let r = 0; r < ROWS; r++) {
             const row = [];
             for (let c = 0; c < COLS; c++) {
-              const smoky = perkId === 'rain_mist'
+              let smoky = perkId === 'rain_mist'
                 ? (r === 1 && c === 4) || (r === 2 && c === 2)
                 : (r === 1 && (c === 1 || c === 4)) || (r === 2 && c === 2) || (r === 0 && c === 3);
+              if (extra >= 1 && ((r === 3 && c === 1) || (r === 0 && c === 5))) smoky = true;
+              if (extra >= 2 && ((r === 2 && c === 4) || (r === 3 && c === 3))) smoky = true;
               row.push({ type: smoky ? 'smoky' : 'bare', boosted: false, scale: 1, waterFlash: 0 });
             }
             grid.push(row);
@@ -3415,7 +3973,7 @@
           const cell = grid[r][c], cx = GRID_X + c * CELL_W + CELL_W / 2, cy = GRID_Y + r * CELL_H + CELL_H / 2;
           if (tool === 'rain') {
             if (rainCooldown > 0) { AudioFX.bump(); return; }
-            rainCooldown = perkId === 'rain_mist' ? 2.2 : (realistic ? 3.8 : 3.2);
+            rainCooldown = (perkId === 'rain_mist' ? 2.2 : (realistic ? 3.8 : 3.2)) + extra * 0.4;
             drops += 16; AudioFX.rain();
             for (let dr=-1;dr<=1;dr++) for (let dc=-1;dc<=1;dc++) { const nr=r+dr,nc=c+dc; if (nr>=0&&nr<ROWS&&nc>=0&&nc<COLS) { grid[nr][nc].waterFlash = 1; if (grid[nr][nc].type === 'smoky') grid[nr][nc].type = 'bare'; } }
             popups.push({ x: cx, y: cy - 10, text: '🌧️ +16 💧', color: '#bae6fd', life: 1.1 }); renderTools();
@@ -3440,7 +3998,7 @@
             time += dt;
             if (wildlifeParade) {
               wildlifeParade.x += 235 * dt;
-              if (wildlifeParade.x > W - 48) { finished = true; cb.finish({ won: true, stars: combos >= 3 && timeLeft >= 18 ? 3 : combos >= 2 ? 2 : 1, summary: `Restored 100% rainforest biodiversity with ${combos} pollinator tree combos!` }); }
+              if (wildlifeParade.x > W - 48) { finished = true; cb.finish({ won: true, stars: combos >= (3 + (extra >= 2 ? 1 : 0)) && timeLeft >= 14 ? 3 : combos >= 2 ? 2 : 1, summary: `Level ${level}: Restored 100% rainforest biodiversity with ${combos} pollinator tree combos!` }); }
               return;
             }
             timeLeft = Math.max(0, timeLeft - dt); drops = Math.min(99, drops + dt * (realistic ? 2.6 : 3.2));
@@ -3496,21 +4054,27 @@
       /* =========================================================
          MINI-GAME 3: ARCTIC SEA ICE & ALBEDO BRIDGE
       ========================================================= */
-      function createArcticGame(mode, perkId) {
+      function createArcticGame(mode, perkId, level = 1) {
         const realistic = mode === 'fieldops';
+        const extra = Math.max(0, level - 1);
         const W = 800, H = 480;
         let canvas, cb, energy = (realistic ? 3 : 5) + (perkId === 'arc_battery' ? 6 : 0);
-        let timeLeft = realistic ? 58 : 70, time = 0, finished = false, crossing = false, crossProgress = 0;
+        let timeLeft = (realistic ? 58 : 70) - extra * 4, time = 0, finished = false, crossing = false, crossProgress = 0;
         let floes = [], buoys = [], clouds = [], popups = [], snow = [], spawnTimer = 0, meltedAny = false;
 
         function initWorld() {
-          floes = Array.from({ length: 5 }, (_, i) => ({ x: 175 + i * 96, y: 336, w: 84, h: 36, strength: i === 0 ? 50 : 22 }));
+          const baseIce = Math.max(10, 22 - extra * 6);
+          floes = Array.from({ length: 5 }, (_, i) => ({ x: 175 + i * 96, y: 336, w: 84, h: 36, strength: i === 0 ? Math.max(30, 50 - extra * 10) : baseIce }));
           buoys = [
             { x: 225, y: 245, built: false, angle: 0, fireTimer: 0 },
             { x: 400, y: 235, built: perkId === 'arc_turbine', angle: 0, fireTimer: 0 },
             { x: 575, y: 245, built: false, angle: 0, fireTimer: 0 }
           ];
-          clouds = [{ x: 240, y: 112, vx: realistic ? 32 : 24, r: 30 }, { x: 530, y: 132, vx: realistic ? -30 : -22, r: 32 }];
+          clouds = [
+            { x: 240, y: 112, vx: (realistic ? 32 : 24) + extra * 7, r: 30 },
+            { x: 530, y: 132, vx: -((realistic ? 30 : 22) + extra * 7), r: 32 }
+          ];
+          if (extra >= 2) clouds.push({ x: 390, y: 94, vx: 34, r: 28 });
           snow = Array.from({ length: 42 }, () => ({ x: Math.random() * W, y: Math.random() * H, r: 1.3 + Math.random() * 2, sp: 16 + Math.random() * 20 }));
         }
         function updateHUD() {
@@ -3551,12 +4115,14 @@
             snow.forEach((s) => { s.y += s.sp * dt; if (s.y > H) { s.y = -5; s.x = Math.random() * W; } });
             if (crossing) {
               crossProgress += dt * 0.42; buoys.forEach((b) => { if (b.built) b.angle += dt * 5; });
-              if (crossProgress >= 1) { finished = true; const t = buoys.filter((b) => b.built).length; cb.finish({ won: true, stars: t >= 2 && !meltedAny ? 3 : t >= 1 ? 2 : 1, summary: `Deployed ${t} wind turbine${t===1?'':'s'} and safely reunited the polar family!` }); }
+              if (crossProgress >= 1) { finished = true; const t = buoys.filter((b) => b.built).length; cb.finish({ won: true, stars: t >= 2 && !meltedAny ? 3 : t >= 1 ? 2 : 1, summary: `Level ${level}: Deployed ${t} wind turbine${t===1?'':'s'} and safely reunited the polar family!` }); }
               return;
             }
             timeLeft = Math.max(0, timeLeft - dt); spawnTimer += dt;
-            if (spawnTimer > (realistic ? 2.4 : 3.0) && clouds.length < (realistic ? 5 : 4)) { spawnTimer = 0; const fl = Math.random() < 0.5; clouds.push({ x: fl ? -30 : W + 30, y: 82 + Math.random() * 88, vx: (fl ? 1 : -1) * ((realistic ? 30 : 22) + Math.random() * 18), r: 28 }); }
-            clouds.forEach((cl) => { cl.x += cl.vx * dt; if (cl.x < 60) cl.vx = Math.abs(cl.vx); if (cl.x > W - 60) cl.vx = -Math.abs(cl.vx); floes.forEach((f) => { if (Math.abs((f.x + f.w/2) - cl.x) < 72 && f.strength > 0) { f.strength = Math.max(0, f.strength - dt * (realistic ? 6.5 : 4.5)); if (f.strength <= 0) meltedAny = true; } }); });
+            const spawnInt = Math.max(1.4, (realistic ? 2.4 : 3.0) - extra * 0.35);
+            if (spawnTimer > spawnInt && clouds.length < (realistic ? 5 : 4) + extra) { spawnTimer = 0; const fl = Math.random() < 0.5; clouds.push({ x: fl ? -30 : W + 30, y: 82 + Math.random() * 88, vx: (fl ? 1 : -1) * ((realistic ? 30 : 22) + extra * 7 + Math.random() * 18), r: 28 }); }
+            const meltMult = 1 + extra * 0.25;
+            clouds.forEach((cl) => { cl.x += cl.vx * dt; if (cl.x < 60) cl.vx = Math.abs(cl.vx); if (cl.x > W - 60) cl.vx = -Math.abs(cl.vx); floes.forEach((f) => { if (Math.abs((f.x + f.w/2) - cl.x) < 72 && f.strength > 0) { f.strength = Math.max(0, f.strength - dt * (realistic ? 6.5 : 4.5) * meltMult); if (f.strength <= 0) meltedAny = true; } }); });
             buoys.forEach((b) => { if (!b.built) return; b.angle += dt * 5.5; b.fireTimer += dt; if (b.fireTimer > 3.1) { b.fireTimer = 0; let bi = -1, bd = 270; clouds.forEach((cl, idx) => { const d = Math.hypot(cl.x - b.x, cl.y - b.y); if (d < bd) { bd = d; bi = idx; } }); if (bi >= 0) { const rm = clouds.splice(bi, 1)[0]; energy += 1; AudioFX.wind(); popups.push({ x: rm.x, y: rm.y, text: '🌬️ Scrubbed +1⚡', color: '#86efac', life: 0.9 }); } else { energy += 1; popups.push({ x: b.x, y: b.y - 42, text: '+1⚡', color: '#fef08a', life: 0.7 }); } } });
             for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 24 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
             if (timeLeft <= 0) { finished = true; cb.finish({ won: false, stars: 0, summary: 'Time ran out before all 5 floes refroze. Build Wind Turbines early to scrub smog automatically!' }); } else updateHUD();
@@ -3621,10 +4187,11 @@
       /* =========================================================
          MINI-GAME 4: SAVANNA MIGRATION CORRIDOR
       ========================================================= */
-      function createSavannaGame(mode, perkId) {
+      function createSavannaGame(mode, perkId, level = 1) {
         const realistic = mode === 'fieldops';
+        const extra = Math.max(0, level - 1);
         const W = 800, H = 480;
-        let canvas, cb, herdX = 88, oasisX = 720, hydration = (realistic ? 70 : 82) + (perkId === 'sav_wells' ? 15 : 0);
+        let canvas, cb, herdX = 88, oasisX = 720, hydration = Math.min(100, (realistic ? 70 : 82) - extra * 5 + (perkId === 'sav_wells' ? 15 : 0));
         let restored = 0, time = 0, finished = false, stations = [], rainClouds = [], popups = [], rainFlash = 0;
 
         function initSavanna() {
@@ -3636,8 +4203,10 @@
             { x: 535, y: 274, kind: 'tree', fixed: false },
             { x: 615, y: 334, kind: 'water', fixed: false }
           ];
+          if (extra >= 1) stations.push({ x: 325, y: 318, kind: 'fence', fixed: false });
+          if (extra >= 2) stations.push({ x: 575, y: 316, kind: 'trash', fixed: false });
           restored = stations.filter((s) => s.fixed).length;
-          rainClouds = [{ x: 260, y: 88, vx: 22, used: false }, { x: 580, y: 76, vx: -18, used: false }];
+          rainClouds = [{ x: 260, y: 88, vx: 22 + extra * 5, used: false }, { x: 580, y: 76, vx: -(18 + extra * 5), used: false }];
         }
         function updateHUD() {
           const pct = Math.min(100, Math.round(((herdX - 88) / (oasisX - 88)) * 100));
@@ -3672,12 +4241,12 @@
               if ((s.kind === 'fence' || s.kind === 'trash') && !s.fixed && s.x - herdX > 12 && s.x - herdX < 52) blocked = true;
               if (s.fixed && Math.abs(herdX - s.x) < 28) hydration = Math.min(100, hydration + dt * (s.kind === 'water' ? 20 : 8));
             }
-            const drain = realistic ? 3.2 : 2.3;
-            if (!blocked) { herdX += (realistic ? 27 : 24) * dt; hydration = Math.max(0, hydration - dt * drain); }
+            const drain = (realistic ? 3.2 : 2.3) * (1 + extra * 0.2);
+            if (!blocked) { herdX += ((realistic ? 27 : 24) + extra * 3) * dt; hydration = Math.max(0, hydration - dt * drain); }
             else hydration = Math.max(0, hydration - dt * drain * 1.9);
             rainClouds.forEach((rc) => { rc.x += rc.vx * dt; if (rc.x < 90) rc.vx = Math.abs(rc.vx); if (rc.x > W - 90) rc.vx = -Math.abs(rc.vx); });
             for (let i = popups.length - 1; i >= 0; i--) { popups[i].y -= 24 * dt; popups[i].life -= dt; if (popups[i].life <= 0) popups.splice(i, 1); }
-            if (herdX >= oasisX) { finished = true; cb.finish({ won: true, stars: restored >= 5 && hydration >= 60 ? 3 : restored >= 3 ? 2 : 1, summary: `The herd reached the Emerald Oasis with ${Math.round(hydration)}% hydration and ${restored} habitats restored!` }); }
+            if (herdX >= oasisX) { finished = true; cb.finish({ won: true, stars: restored >= (stations.length - 1) && hydration >= 55 ? 3 : restored >= Math.ceil(stations.length * 0.5) ? 2 : 1, summary: `Level ${level}: The herd reached the Emerald Oasis with ${Math.round(hydration)}% hydration and ${restored}/${stations.length} habitats restored!` }); }
             else if (hydration <= 0) { finished = true; cb.finish({ won: false, stars: 0, summary: 'The herd ran low on water! Tap waterholes, shade trees, and rain clouds early.' }); } else updateHUD();
           },
           draw(ctx) {
@@ -3719,16 +4288,19 @@
       /* =========================================================
          NEW MINI-GAME 5: SUNDARBANS COASTAL MANGROVES (STORM SHIELD)
       ========================================================= */
-      function createMangroveGame(mode, perkId) {
+      function createMangroveGame(mode, perkId, level = 1) {
         const realistic = mode === 'fieldops';
+        const extra = Math.max(0, level - 1);
         const W = 800, H = 480;
         const LANE_YS = [132, 248, 364];
         const COL_XS = [215, 315, 415, 515];
+        const targetTrees = 7 + extra;
+        const targetDense = 3 + (extra >= 2 ? 1 : 0);
 
         let canvas, cb;
         let seeds = (realistic ? 22 : 30) + (perkId === 'man_nursery' ? 26 : 0);
         let villageShield = 100;
-        let timeLeft = realistic ? 50 : 45;
+        let timeLeft = (realistic ? 50 : 45) + extra * 3;
         let time = 0, finished = false;
         let plots = [];
         let waves = [];
@@ -3746,7 +4318,7 @@
               plots.push({ lane: l, x: COL_XS[c], y: LANE_YS[l], level: 0, growth: 0, flash: 0 });
             }
           }
-          // Pre-plant 1 starter mangrove so players immediately see how it blocks waves
+          // Pre-plant starter mangroves so players immediately see how they block waves
           plots[0].level = 1; plots[0].growth = 1;
           plots[5].level = 1; plots[5].growth = 1;
         }
@@ -3761,8 +4333,8 @@
         function updateHUD() {
           const { trees, dense, carbon } = getCounts();
           cb.setStats(realistic
-            ? [`🏡 Village: ${Math.round(villageShield)}%`, `🌿 Mangroves: ${trees}/8`, `🛡️ Dense: ${dense}/3`, `🌱 Seed Energy: ${Math.floor(seeds)}`, `💨 Blue C: ${carbon}t`, `⏱️ ${Math.ceil(timeLeft)}s`]
-            : [`🏡 Village Shield: ${Math.round(villageShield)}%`, `🌿 Trees: ${trees}/8`, `🌱 Seeds: ${Math.floor(seeds)}`, `⏱️ ${Math.ceil(timeLeft)}s`]
+            ? [`🏡 Village: ${Math.round(villageShield)}%`, `🌿 Mangroves: ${trees}/${targetTrees}`, `🛡️ Dense: ${dense}/${targetDense}`, `🌱 Seed Energy: ${Math.floor(seeds)}`, `💨 Blue C: ${carbon}t`, `⏱️ ${Math.ceil(timeLeft)}s`]
+            : [`🏡 Village Shield: ${Math.round(villageShield)}%`, `🌿 Trees: ${trees}/${targetTrees}`, `🌱 Seeds: ${Math.floor(seeds)}`, `⏱️ ${Math.ceil(timeLeft)}s`]
           );
         }
 
@@ -3836,10 +4408,11 @@
             // Spawn incoming storm surge waves
             waveTimer -= dt;
             if (waveTimer <= 0) {
-              waveTimer = realistic ? (2.8 + Math.random() * 1.4) : (3.4 + Math.random() * 1.6);
+              const rateScale = 1 - extra * 0.14;
+              waveTimer = (realistic ? (2.8 + Math.random() * 1.4) : (3.4 + Math.random() * 1.6)) * rateScale;
               const lane = Math.floor(Math.random() * 3);
-              const baseForce = (realistic ? 26 : 20) * (perkId === 'man_reefball' ? 0.75 : 1);
-              waves.push({ lane, x: W + 25, y: LANE_YS[lane], force: baseForce, maxForce: baseForce, speed: realistic ? 96 : 80, hitSet: new Set() });
+              const baseForce = (realistic ? 26 : 20) * (1 + extra * 0.19) * (perkId === 'man_reefball' ? 0.75 : 1);
+              waves.push({ lane, x: W + 25, y: LANE_YS[lane], force: baseForce, maxForce: baseForce, speed: (realistic ? 96 : 80) + extra * 14, hitSet: new Set() });
             }
 
             // Spawn drifting mangrove seed pods
@@ -3891,11 +4464,11 @@
               cb.finish({ won: false, stars: 0, summary: 'The coastal village took heavy storm surges! Plant Mangroves across all 3 lanes early to break incoming waves.' });
             } else if (timeLeft <= 0) {
               finished = true;
-              if (trees >= 7) {
-                const stars = villageShield >= 80 && dense >= 3 ? 3 : villageShield >= 55 ? 2 : 1;
-                cb.finish({ won: true, stars, summary: `Your ${trees}-tree living mangrove wall (${dense} dense barriers) locked away ${carbon}t of Blue Carbon and protected the village at ${Math.round(villageShield)}% shield!` });
+              if (trees >= targetTrees) {
+                const stars = villageShield >= 80 && dense >= targetDense ? 3 : villageShield >= 55 ? 2 : 1;
+                cb.finish({ won: true, stars, summary: `Level ${level}: Your ${trees}-tree living mangrove wall (${dense} dense barriers) locked away ${carbon}t of Blue Carbon and protected the village at ${Math.round(villageShield)}% shield!` });
               } else {
-                cb.finish({ won: false, stars: 0, summary: `You protected the village, but only planted ${trees}/7 mangroves. Plant a fuller mangrove belt across the mudflats!` });
+                cb.finish({ won: false, stars: 0, summary: `You protected the village, but only planted ${trees}/${targetTrees} mangroves. Plant a fuller mangrove belt across the mudflats!` });
               }
             } else updateHUD();
           },
@@ -4021,12 +4594,15 @@
       /* =========================================================
          NEW MINI-GAME 6: ALPINE & URBAN VALLEY REWILDING
       ========================================================= */
-      function createRewildGame(mode, perkId) {
+      function createRewildGame(mode, perkId, level = 1) {
         const realistic = mode === 'fieldops';
+        const extra = Math.max(0, level - 1);
+        const infraCost = 2 + extra;
+        const baseHeat = 35.4 + extra * 1.4;
         const W = 800, H = 480;
         let canvas, cb;
         let power = (realistic ? 1 : 2) + (perkId === 'rew_solar' ? 3 : 0);
-        let timeLeft = realistic ? 58 : 72;
+        let timeLeft = (realistic ? 58 : 72) - extra * 7;
         let time = 0, finished = false;
         let smog = [], popups = [], cars = [], salmon = [], deerX = 480;
 
@@ -4040,15 +4616,16 @@
             { id: 'r4', kind: 'roof', x: 668, y: 230, w: 90, h: 82, done: false, cost: 0 },
             { id: 'p1', kind: 'park', x: 155, y: 344, r: 30, done: perkId === 'rew_park', cost: 0 },
             { id: 'p2', kind: 'park', x: 355, y: 344, r: 30, done: false, cost: 0 },
-            { id: 'bridge', kind: 'bridge', x: 525, y: 312, w: 106, h: 48, done: false, cost: 2 },
-            { id: 'ladder', kind: 'ladder', x: 515, y: 422, w: 84, h: 46, done: false, cost: 2 }
+            { id: 'bridge', kind: 'bridge', x: 525, y: 312, w: 106, h: 48, done: false, cost: infraCost },
+            { id: 'ladder', kind: 'ladder', x: 515, y: 422, w: 84, h: 46, done: false, cost: infraCost }
           ];
           smog = [
-            { x: 180, y: 112, vx: 22, r: 28 },
-            { x: 420, y: 98, vx: -19, r: 30 },
-            { x: 640, y: 118, vx: -23, r: 26 }
+            { x: 180, y: 112, vx: 22 + extra * 7, r: 28 },
+            { x: 420, y: 98, vx: -(19 + extra * 7), r: 30 },
+            { x: 640, y: 118, vx: -(23 + extra * 7), r: 26 }
           ];
-          cars = [{ x: 455, y: 305, sp: 68 }, { x: 585, y: 325, sp: -62 }];
+          if (extra >= 1) smog.push({ x: 310, y: 84, vx: 28 + extra * 5, r: 26 });
+          cars = [{ x: 455, y: 305, sp: 68 + extra * 14 }, { x: 585, y: 325, sp: -(62 + extra * 14) }];
           salmon = [{ x: 740, y: 426, phase: 0 }, { x: 670, y: 434, phase: 2 }, { x: 605, y: 424, phase: 4 }];
         }
 
@@ -4059,7 +4636,7 @@
           const bridgeDone = nodes.find((n) => n.id === 'bridge').done;
           const ladderDone = nodes.find((n) => n.id === 'ladder').done;
           const cooling = roofsDone * 0.65 + parksDone * 0.6 + (bridgeDone ? 0.3 : 0);
-          const tempC = (35.4 - cooling).toFixed(1);
+          const tempC = (baseHeat - cooling).toFixed(1);
           return { doneCount, roofsDone, parksDone, bridgeDone, ladderDone, cooling, tempC };
         }
 
@@ -4122,8 +4699,8 @@
                 finished = true;
                 cb.finish({
                   won: true,
-                  stars: timeLeft >= 24 ? 3 : timeLeft >= 12 ? 2 : 1,
-                  summary: `Valley heat dropped by ${m.cooling.toFixed(1)}°C! Solar green roofs, urban pollinators, the deer ecoduct, and salmon fish ladder are all thriving!`
+                  stars: timeLeft >= 20 ? 3 : timeLeft >= 10 ? 2 : 1,
+                  summary: `Level ${level}: Valley heat dropped by ${m.cooling.toFixed(1)}°C! Solar green roofs, urban pollinators, the deer ecoduct, and salmon fish ladder are all thriving!`
                 });
               }
               return;
@@ -4135,7 +4712,7 @@
           init(c, callbacks) {
             canvas = c; cb = callbacks;
             initValley();
-            cb.setTools(`<span style="font-size:0.81rem;font-weight:700;color:var(--ink-muted);">☀️ Tap Gray Roofs (Free, +1⚡) • 🌺 Vacant Lots (Free) • 💨 Smog (+1⚡) • 🦌 Deer Bridge & 🐟 Salmon Ladder (2⚡ each)</span>`);
+            cb.setTools(`<span style="font-size:0.81rem;font-weight:700;color:var(--ink-muted);">☀️ Tap Gray Roofs (Free, +1⚡) • 🌺 Vacant Lots (Free) • 💨 Smog (+1⚡) • 🦌 Deer Bridge & 🐟 Salmon Ladder (${infraCost}⚡ each)</span>`);
             updateHUD();
             canvas.addEventListener('pointerdown', onPointerDown);
           },
@@ -4145,7 +4722,7 @@
             timeLeft = Math.max(0, timeLeft - dt);
 
             smog.forEach((cl) => { cl.x += cl.vx * dt; if (cl.x < 70) cl.vx = Math.abs(cl.vx); if (cl.x > W - 70) cl.vx = -Math.abs(cl.vx); });
-            if (smog.length < 2 && Math.random() < dt * 0.3) smog.push({ x: -30, y: 90 + Math.random() * 45, vx: 24, r: 26 });
+            if (smog.length < 2 + extra && Math.random() < dt * (0.3 + extra * 0.14)) smog.push({ x: -30, y: 90 + Math.random() * 45, vx: 24 + extra * 6, r: 26 });
 
             cars.forEach((c) => { c.x += c.sp * dt; if (c.x > 640) c.x = 435; if (c.x < 435) c.x = 640; });
 
@@ -4243,7 +4820,7 @@
                   drawRoundedRect(ctx, n.x, n.y - 18, n.w, n.h + 10, 10); ctx.stroke(); ctx.setLineDash([]);
                   ctx.fillStyle = 'rgba(15,23,42,0.72)'; drawRoundedRect(ctx, n.x + 4, n.y - 36, n.w - 8, 22, 8); ctx.fill();
                   ctx.font = '700 10.5px system-ui'; ctx.fillStyle = '#fef08a';
-                  ctx.fillText('🦌 Deer Bridge (2⚡)', n.x + n.w / 2, n.y - 21);
+                  ctx.fillText(`🦌 Deer Bridge (${infraCost}⚡)`, n.x + n.w / 2, n.y - 21);
                 } else {
                   // Vegetated Wildlife Overpass (Ecoduct) arching over highway!
                   ctx.fillStyle = '#64748b'; drawRoundedRect(ctx, n.x, n.y - 12, n.w, 16, 6); ctx.fill();
@@ -4258,7 +4835,7 @@
                   ctx.strokeRect(n.x + 18, 392, 44, 62);
                   ctx.fillStyle = 'rgba(15,23,42,0.78)'; drawRoundedRect(ctx, n.x - 16, 368, 114, 22, 8); ctx.fill();
                   ctx.font = '700 10.5px system-ui'; ctx.fillStyle = '#7dd3fc';
-                  ctx.fillText('🐟 Fish Ladder (2⚡)', n.x + 40, 383);
+                  ctx.fillText(`🐟 Fish Ladder (${infraCost}⚡)`, n.x + 40, 383);
                 } else {
                   // Stepped Cascading Salmon Fish Ladder!
                   for (let s = 0; s < 4; s++) {
@@ -4296,11 +4873,14 @@
       /* =========================================================
          GAME 7: NORTH AMERICA — BEAVER WETLANDS & WILDFIRE SHIELD
       ========================================================= */
-      function createBeaverGame(mode, perkId) {
+      function createBeaverGame(mode, perkId, level = 1) {
         const W = 800, H = 480;
         const realistic = mode === 'fieldops';
+        const extra = Math.max(0, level - 1);
+        const targetDams = 5 + extra;
+        const targetPonds = 2 + (extra >= 2 ? 1 : 0);
         let canvas, cb, time = 0, finished = false;
-        let timeLeft = realistic ? 56 : 50;
+        let timeLeft = (realistic ? 56 : 50) + extra * 3;
         let forestShield = 100;
         let timber = (realistic ? 22 : 30) + (perkId === 'bev_willow' ? 24 : 0);
         let embersFizzled = 0;
@@ -4347,8 +4927,8 @@
         function updateHUD() {
           const { built, ponds, hydratedPct } = getCounts();
           cb.setStats(realistic
-            ? [`🌲 Forest Shield: ${Math.round(forestShield)}%`, `🦫 Dams: ${built}/5`, `💧 Ponds: ${ponds}/2`, `🪵 Timber: ${Math.floor(timber)}`, `💦 Hydrated: ${hydratedPct}%`, `⏱️ ${Math.ceil(timeLeft)}s`]
-            : [`🌲 Forest Shield: ${Math.round(forestShield)}%`, `🦫 Beaver Dams: ${built}/5`, `🪵 Logs: ${Math.floor(timber)}`, `💨 Fizzled: ${embersFizzled}`, `⏱️ ${Math.ceil(timeLeft)}s`]
+            ? [`🌲 Forest Shield: ${Math.round(forestShield)}%`, `🦫 Dams: ${built}/${targetDams}`, `💧 Ponds: ${ponds}/${targetPonds}`, `🪵 Timber: ${Math.floor(timber)}`, `💦 Hydrated: ${hydratedPct}%`, `⏱️ ${Math.ceil(timeLeft)}s`]
+            : [`🌲 Forest Shield: ${Math.round(forestShield)}%`, `🦫 Beaver Dams: ${built}/${targetDams}`, `🪵 Logs: ${Math.floor(timber)}`, `💨 Fizzled: ${embersFizzled}`, `⏱️ ${Math.ceil(timeLeft)}s`]
           );
         }
 
@@ -4428,7 +5008,7 @@
             if (finished) return;
             time += dt;
             timeLeft = Math.max(0, timeLeft - dt);
-            const regenRate = (realistic ? 3.5 : 4.4) + (perkId === 'bev_willow' ? 1.2 : 0);
+            const regenRate = (realistic ? 3.5 : 4.4) + (perkId === 'bev_willow' ? 1.2 : 0) + extra * 0.25;
             timber = Math.min(99, timber + dt * regenRate);
 
             dams.forEach((d) => {
@@ -4453,12 +5033,13 @@
             // Spawn drifting wildfire embers from left hot ridge
             emberTimer -= dt;
             if (emberTimer <= 0) {
-              emberTimer = realistic ? (1.45 + Math.random() * 0.95) : (1.95 + Math.random() * 1.15);
+              const rateScale = 1 - extra * 0.16;
+              emberTimer = (realistic ? (1.45 + Math.random() * 0.95) : (1.95 + Math.random() * 1.15)) * rateScale;
               embers.push({
                 x: -14,
                 y: 126 + Math.random() * 310,
-                vx: realistic ? (88 + Math.random() * 28) : (68 + Math.random() * 22),
-                vy: (Math.random() - 0.5) * 18,
+                vx: (realistic ? (88 + Math.random() * 28) : (68 + Math.random() * 22)) + extra * 16,
+                vy: (Math.random() - 0.5) * (18 + extra * 6),
                 phase: Math.random() * 6
               });
             }
@@ -4490,7 +5071,7 @@
               if (fizzled) {
                 embers.splice(i, 1);
               } else if (em.x >= 688) {
-                const dmg = realistic ? 12 : 9;
+                const dmg = (realistic ? 12 : 9) + extra * 2;
                 forestShield = Math.max(0, forestShield - dmg);
                 AudioFX.bump();
                 steams.push({ x: 690, y: em.y, r: 14, life: 0.5 });
@@ -4508,11 +5089,11 @@
               cb.finish({ won: false, stars: 0, summary: 'Wildfire embers reached the timberline forest! Build Beaver Dams along both creeks early and upgrade them into Lush Wetland Ponds.' });
             } else if (timeLeft <= 0) {
               finished = true;
-              if (built >= 5) {
-                const stars = forestShield >= 80 && ponds >= 2 ? 3 : forestShield >= 55 ? 2 : 1;
-                cb.finish({ won: true, stars, summary: `Your ${built} Beaver Dams (${ponds} Lush Wetland Ponds) hydrated ${hydratedPct}% of the Rockies valley, fizzled ${embersFizzled} embers, and kept Forest Shield at ${Math.round(forestShield)}%!` });
+              if (built >= targetDams) {
+                const stars = forestShield >= 80 && ponds >= targetPonds ? 3 : forestShield >= 55 ? 2 : 1;
+                cb.finish({ won: true, stars, summary: `Level ${level}: Your ${built} Beaver Dams (${ponds} Lush Wetland Ponds) hydrated ${hydratedPct}% of the Rockies valley, fizzled ${embersFizzled} embers, and kept Forest Shield at ${Math.round(forestShield)}%!` });
               } else {
-                cb.finish({ won: false, stars: 0, summary: `You saved the forest, but only built ${built}/5 Beaver Dams. Restore more creek dams to create a lasting watershed firebreak!` });
+                cb.finish({ won: false, stars: 0, summary: `You saved the forest, but only built ${built}/${targetDams} Beaver Dams. Restore more creek dams to create a lasting watershed firebreak!` });
               }
             } else updateHUD();
           },
@@ -4686,11 +5267,12 @@
       /* =========================================================
          GAME 8: ANTARCTICA — SOUTHERN OCEAN KRILL SANCTUARY
       ========================================================= */
-      function createAntarcticaGame(mode, perkId) {
+      function createAntarcticaGame(mode, perkId, level = 1) {
         const W = 800, H = 480;
         const realistic = mode === 'fieldops';
+        const extra = Math.max(0, level - 1);
         let canvas, cb, time = 0, finished = false;
-        let timeLeft = realistic ? 66 : 60;
+        let timeLeft = (realistic ? 66 : 60) - extra * 5;
         let sanctuaryScore = 0;
         let carbonLocked = 0;
         let trawlersRedirected = 0;
@@ -4698,12 +5280,13 @@
         const BUOY_RADIUS = perkId === 'ant_buoy' ? 106 : 88;
 
         // 5 drifting Antarctic krill swarms
+        const driftScale = 1 + extra * 0.25;
         const swarms = [
-          { x: 245, y: 182, vx: 12, vy: 8, phase: 0, protected: false },
-          { x: 385, y: 278, vx: -10, vy: 11, phase: 1.4, protected: false },
-          { x: 525, y: 176, vx: 11, vy: -9, phase: 2.8, protected: false },
-          { x: 310, y: 392, vx: 13, vy: -8, phase: 4.1, protected: false },
-          { x: 555, y: 356, vx: -12, vy: -10, phase: 5.2, protected: false }
+          { x: 245, y: 182, vx: 12 * driftScale, vy: 8 * driftScale, phase: 0, protected: false },
+          { x: 385, y: 278, vx: -10 * driftScale, vy: 11 * driftScale, phase: 1.4, protected: false },
+          { x: 525, y: 176, vx: 11 * driftScale, vy: -9 * driftScale, phase: 2.8, protected: false },
+          { x: 310, y: 392, vx: 13 * driftScale, vy: -8 * driftScale, phase: 4.1, protected: false },
+          { x: 555, y: 356, vx: -12 * driftScale, vy: -10 * driftScale, phase: 5.2, protected: false }
         ];
 
         let buoys = [];
@@ -4857,14 +5440,15 @@
 
             // Spawn Industrial Krill Trawlers from right ocean border
             trawlerTimer -= dt;
-            if (trawlerTimer <= 0 && trawlers.length < (realistic ? 3 : 2)) {
-              trawlerTimer = realistic ? (4.0 + Math.random() * 1.8) : (5.0 + Math.random() * 2.0);
+            if (trawlerTimer <= 0 && trawlers.length < (realistic ? 3 : 2) + extra) {
+              const rateScale = 1 - extra * 0.16;
+              trawlerTimer = (realistic ? (4.0 + Math.random() * 1.8) : (5.0 + Math.random() * 2.0)) * rateScale;
               const tIdx = Math.floor(Math.random() * swarms.length);
               trawlers.push({
                 x: W + 30,
                 y: 135 + Math.random() * 285,
                 targetIdx: tIdx,
-                speed: (realistic ? 58 : 44) * (perkId === 'ant_sonar' ? 0.8 : 1),
+                speed: (realistic ? 58 : 44) * (1 + extra * 0.22) * (perkId === 'ant_sonar' ? 0.8 : 1),
                 retreating: false
               });
             }
@@ -4891,7 +5475,7 @@
                 popups.push({ x: tr.x, y: tr.y - 18, text: '🛡️ MPA Protected!', color: '#5eead4', life: 0.95 });
               } else if (d < 24) {
                 tr.retreating = true;
-                const loss = realistic ? 6 : 4;
+                const loss = (realistic ? 6 : 4) + extra * 2;
                 sanctuaryScore = Math.max(0, sanctuaryScore - loss);
                 AudioFX.bump();
                 popups.push({ x: target.x, y: target.y - 16, text: `-${loss}% Krill Trawled!`, color: '#fca5a5', life: 1.0 });
@@ -4902,8 +5486,8 @@
 
             if (sanctuaryScore >= 100) {
               finished = true;
-              const stars = timeLeft >= 16 || trawlersRedirected >= 4 ? 3 : timeLeft >= 7 ? 2 : 1;
-              cb.finish({ won: true, stars, summary: `Southern Ocean MPA established! You redirected ${trawlersRedirected} krill trawlers, nourished the Emperor penguin colony, and locked ${carbonLocked}t of Whale Pump carbon!` });
+              const stars = timeLeft >= 14 || trawlersRedirected >= (4 + extra) ? 3 : timeLeft >= 6 ? 2 : 1;
+              cb.finish({ won: true, stars, summary: `Level ${level}: Southern Ocean MPA established! You redirected ${trawlersRedirected} krill trawlers, nourished the Emperor penguin colony, and locked ${carbonLocked}t of Whale Pump carbon!` });
             } else if (timeLeft <= 0) {
               finished = true;
               cb.finish({ won: false, stars: 0, summary: `Winter pack ice arrived at ${Math.round(sanctuaryScore)}% Sanctuary Balance. Keep MPA Buoys over pink krill swarms and tap emerald Whale Pump blooms!` });
@@ -5083,18 +5667,18 @@
 
       el.chAcceptMissionBtn.addEventListener('click', () => {
         AudioFX.click();
-        if (activeCharityMission) startMission(activeCharityMission);
+        if (activeCharityMission) startMission(activeCharityMission, 1);
       });
 
-      el.startMissionBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission); });
+      el.startMissionBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission, selectedLevel); });
       el.briefLearnMoreBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) openLearnMore(selectedMission); });
       el.resultLearnMoreBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) openLearnMore(selectedMission); });
       el.arenaLearnMoreBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) openLearnMore(selectedMission); });
 
       el.backToMapBtn.addEventListener('click', () => { AudioFX.click(); showMapView(false); });
       el.brandHome.addEventListener('click', () => { AudioFX.click(); showMapView(false); });
-      el.restartMissionBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission); });
-      el.resultReplayBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission); });
+      el.restartMissionBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission, selectedLevel); });
+      el.resultReplayBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission, selectedLevel); });
       el.resultMapBtn.addEventListener('click', () => {
         AudioFX.click();
         closeModal(el.resultModal);
