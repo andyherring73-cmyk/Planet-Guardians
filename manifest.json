@@ -32,5 +32,42 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "./store-assets/screenshot-map-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Planet Guardians 8-Biome Interactive World Map (Field Ops Mode)"
+    },
+    {
+      "src": "./store-assets/screenshot-species-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Threatened Species Spotlight & Real-World Conservation Dossier"
+    },
+    {
+      "src": "./store-assets/screenshot-explorer-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Explorer Mode (Kids & Families) Sunlit Global Atlas"
+    },
+    {
+      "src": "./store-assets/screenshot-map-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Planet Guardians Mobile World Map & Guardian Ranks"
+    },
+    {
+      "src": "./store-assets/screenshot-gameplay-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Antarctica Southern Ocean Krill Sanctuary Gameplay on Mobile"
+    }
   ]
 }

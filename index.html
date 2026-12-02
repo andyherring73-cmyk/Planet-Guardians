@@ -454,8 +454,11 @@
     /* Telemetry Strip (Field Ops Mode) */
     .pg-telemetry-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 780px) {
+      .pg-telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     .pg-app[data-mode="explorer"] .pg-telemetry-strip {
@@ -1145,6 +1148,144 @@
       background: rgba(46, 196, 166, 0.12);
     }
 
+    /* In-Game Pause Overlay */
+    .pg-canvas-wrap { position: relative; }
+    .pg-pause-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 18, 30, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      z-index: 10;
+      text-align: center;
+    }
+    .pg-pause-overlay.open { display: flex; animation: fadeIn 0.15s ease; }
+    .pg-pause-card {
+      background: var(--modal-bg, #112435);
+      border: 1.5px solid var(--border-strong, #376184);
+      border-radius: var(--radius-lg, 16px);
+      padding: 20px 24px;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .pg-pause-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+    .pg-pause-card p {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .pg-pause-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pg-pause-actions .btn { width: 100%; }
+
+    /* First-Launch Mode Welcome Cards */
+    .pg-welcome-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 14px 0 6px;
+    }
+    .pg-welcome-card {
+      appearance: none;
+      text-align: left;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 15px;
+      cursor: pointer;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pg-welcome-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
+    }
+    .pg-welcome-card.explorer-card {
+      background: linear-gradient(155deg, #e0f7ff 0%, #eafaf1 100%);
+      border-color: #22a866;
+      color: #133144;
+    }
+    .pg-welcome-card.fieldops-card {
+      background: linear-gradient(155deg, #10263a 0%, #0b1824 100%);
+      border-color: #38a3e8;
+      color: #ebf5fc;
+    }
+    .pg-welcome-card .wc-icon { font-size: 2rem; line-height: 1; }
+    .pg-welcome-card strong {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .pg-welcome-card span { font-size: 0.81rem; line-height: 1.44; opacity: 0.88; }
+    .pg-welcome-pill {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    /* Guardian Rank Badge & Certificate Generator */
+    .pg-rank-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(46, 196, 166, 0.14);
+      border: 1px solid rgba(46, 196, 166, 0.42);
+      color: var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .pg-cert-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin: 12px 0;
+      text-align: left;
+    }
+    .pg-cert-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .pg-cert-input {
+      flex: 1;
+      min-width: 170px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .pg-cert-input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+
     @media (max-width: 720px) {
       .pg-header { padding: 8px 11px; }
       .pg-health-bar-track { width: 62px; }
@@ -1169,7 +1310,7 @@
         </div>
         <div class="pg-title-group">
           <h1>Planet Guardians</h1>
-          <p id="headerSubtitle">Living Earth Campaign • 6 Global Biomes</p>
+          <p id="headerSubtitle">Living Earth Campaign • 8 Global Biomes</p>
         </div>
       </div>
 
@@ -1188,9 +1329,9 @@
           <span id="planetHealthPct">0%</span>
         </div>
 
-        <div class="pg-stars-pill" title="Mission Rating Stars">
+        <div class="pg-stars-pill" title="Mission Rating Stars across 3 Levels per Biome">
           <span>★</span>
-          <span id="totalStars">0 / 18</span>
+          <span id="totalStars">0 / 72</span>
         </div>
 
         <button class="btn btn-soft" id="openCommsBtn">
@@ -1198,6 +1339,7 @@
           <span class="pg-notif-dot" id="commsBadge">1</span>
         </button>
         <button class="btn btn-soft" id="openGuideBtn">📖 Guide</button>
+        <button class="btn btn-soft btn-icon" id="hapticsToggleBtn" title="Toggle Haptic Feedback (Mobile)" aria-label="Toggle Haptic Feedback">📳</button>
         <button class="btn btn-soft btn-icon" id="soundToggleBtn" title="Toggle Sound Effects" aria-label="Toggle Sound Effects">🔊</button>
       </div>
     </header>
@@ -1211,14 +1353,18 @@
             <div class="pg-story-left">
               <div class="pg-avatar" id="statusAvatar" aria-hidden="true">🛰️</div>
               <div class="pg-story-text">
-                <span class="pg-chapter-tag" id="chapterTag">Chapter 1 of 6 • The Living Network</span>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;">
+                  <span class="pg-chapter-tag" id="chapterTag" style="margin:0;">Chapter 1 of 8 • The Living Network</span>
+                  <span class="pg-rank-pill" id="guardianRankPill">🌱 Rank: Eco-Scout</span>
+                </div>
                 <strong id="statusTitle">Global Biosphere Monitor Online</strong>
                 <span id="statusMessage">Loading campaign narrative...</span>
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-outline-accent" id="dailyChallengeBtn" title="Today's Featured Conservation Mission">🎲 Daily Challenge</button>
               <button class="btn btn-soft" id="openPlanetLogBtn">📡 Planet Log</button>
-              <button class="btn btn-amber" id="celebrateBtn" style="display:none;">🏆 Global Impact Report</button>
+              <button class="btn btn-amber" id="celebrateBtn" style="display:none;">🏆 Certificate &amp; Report</button>
             </div>
           </div>
 
@@ -1247,10 +1393,10 @@
         <!-- Realistic Biosphere Telemetry Strip (Field Ops Mode) -->
         <div class="pg-telemetry-strip" id="telemetryStrip"></div>
 
-        <!-- Interactive World Map (6 Global Biomes) -->
+        <!-- Interactive World Map (8 Global Biomes) -->
         <div class="pg-map-shell">
           <div class="pg-map-viewport">
-            <svg class="pg-world-svg" viewBox="0 0 960 540" id="worldMapSvg" role="img" aria-label="Interactive Global Ecosystem Map with 6 Biomes">
+            <svg class="pg-world-svg" viewBox="0 0 960 540" id="worldMapSvg" role="img" aria-label="Interactive Global Ecosystem Map with 8 Biomes">
               <defs>
                 <radialGradient id="oceanRealistic" cx="50%" cy="46%" r="65%">
                   <stop offset="0%" stop-color="#15476b"/>
@@ -1405,10 +1551,22 @@
         <div class="pg-canvas-card">
           <div class="pg-canvas-wrap">
             <canvas id="gameCanvas" width="800" height="480"></canvas>
+            <div class="pg-pause-overlay" id="arenaPauseOverlay" role="dialog" aria-label="Mission Paused">
+              <div class="pg-pause-card">
+                <h3>⏸️ Mission Paused</h3>
+                <p id="pauseSubtitle">Take a breather — your ecosystem timer is safely paused.</p>
+                <div class="pg-pause-actions">
+                  <button class="btn btn-green" id="resumeMissionBtn">▶️ Resume Mission</button>
+                  <button class="btn btn-soft" id="pauseRestartBtn">🔄 Restart Level</button>
+                  <button class="btn btn-soft" id="pauseExitBtn">🗺️ Return to World Map</button>
+                </div>
+              </div>
+            </div>
           </div>
           <div class="pg-controls-bar">
             <div class="pg-tool-group" id="arenaTools"></div>
-            <div style="display:flex;gap:8px;align-items:center;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-soft" id="pauseMissionBtn" title="Pause Mission (P)">⏸️ Pause</button>
               <button class="btn btn-outline-accent" id="arenaLearnMoreBtn">🌍 Real-World Data</button>
               <button class="btn btn-soft" id="restartMissionBtn">🔄 Restart</button>
             </div>
@@ -1609,6 +1767,7 @@
       <div class="pg-guide-grid" id="guideGrid"></div>
       <div class="pg-modal-actions" style="justify-content:space-between;align-items:center;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-amber" id="openCertFromGuideBtn" style="font-size:0.79rem;">🏅 Guardian Certificate</button>
           <button class="btn btn-soft" id="resetProgressBtn" style="font-size:0.79rem;color:#e86a58;">Reset Campaign Progress</button>
           <a class="btn btn-soft" href="./privacy.html" target="_blank" rel="noopener noreferrer" style="font-size:0.79rem;">🔒 Privacy Policy</a>
         </div>
@@ -1617,18 +1776,54 @@
     </div>
   </div>
 
-  <!-- GRAND CELEBRATION / GLOBAL IMPACT REPORT MODAL -->
+  <!-- GRAND CELEBRATION / GLOBAL IMPACT REPORT & CERTIFICATE MODAL -->
   <div class="pg-modal-backdrop" id="celebrationModal">
     <div class="pg-modal" style="text-align:center;">
-      <div style="font-size:2.9rem;line-height:1;">🌍🏆🌿</div>
-      <h2 id="celTitle" style="margin:10px 0 6px;font-size:1.48rem;">Living Earth Network Restored!</h2>
-      <p id="celBody" style="margin:0 0 14px;color:var(--ink-muted);line-height:1.52;"></p>
+      <div style="font-size:2.7rem;line-height:1;">🌍🏆🌿</div>
+      <h2 id="celTitle" style="margin:8px 0 6px;font-size:1.45rem;">Living Earth Network Restored!</h2>
+      <div id="celRankBadge" class="pg-rank-pill" style="margin:0 auto 10px;">🏆 Rank: Master Planet Guardian</div>
+      <p id="celBody" style="margin:0 0 12px;color:var(--ink-muted);line-height:1.5;"></p>
+
+      <div class="pg-cert-box">
+        <strong style="font-size:0.86rem;color:var(--ink);">🏅 Download Your Printable Planet Guardian Certificate</strong>
+        <p style="margin:3px 0 0;font-size:0.77rem;color:var(--ink-muted);">Enter a first name or Guardian callsign (stays 100% private on your device — never uploaded anywhere!).</p>
+        <div class="pg-cert-row">
+          <input class="pg-cert-input" id="certNameInput" type="text" maxlength="32" placeholder="Your Guardian Name (optional)" aria-label="Guardian Name for Certificate" />
+          <button class="btn btn-amber" id="downloadCertBtn">⬇️ Download PNG</button>
+        </div>
+      </div>
+
       <div class="pg-fact-box" style="text-align:left;">
         <strong>💚 From Simulation to Real Life</strong>
-        Every partner dispatch and ecosystem you restored reflects real conservation science around Earth today. Open any biome's <strong>Learn More</strong> dossier to explore live satellite data, citizen science apps, and real-world charities protecting our planet.
+        Every partner dispatch and ecosystem you restored reflects real conservation science around Earth today. Open any biome's <strong>Learn More</strong> dossier to explore Threatened Species portraits, live satellite data, and real-world charities protecting our planet.
       </div>
       <div class="pg-modal-actions" style="justify-content:center;">
         <button class="btn btn-green" data-close="celebrationModal">Continue Exploring</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-LAUNCH MODE WELCOME MODAL (Kids & Families vs Teens & Adults) -->
+  <div class="pg-modal-backdrop" id="welcomeModal">
+    <div class="pg-modal" style="max-width:600px;">
+      <div style="text-align:center;margin-bottom:6px;">
+        <div style="font-size:2.4rem;line-height:1;">🌍✨🌿</div>
+        <h2 style="margin:8px 0 4px;font-family:var(--font-display);font-size:1.45rem;color:var(--ink);">Welcome to Planet Guardians!</h2>
+        <p style="margin:0;font-size:0.88rem;color:var(--ink-muted);line-height:1.48;">Explore 8 global biomes across every continent, partner with eco-charities, and protect threatened wildlife. Choose your mode to start (you can switch anytime!):</p>
+      </div>
+      <div class="pg-welcome-grid">
+        <button type="button" class="pg-welcome-card explorer-card" id="welcomeExplorerBtn">
+          <span class="wc-icon">🌱</span>
+          <strong>Explorer Mode (Kids &amp; Families)</strong>
+          <span>Bright sunlit world atlas, playful rounded fonts, friendly pacing, and a built-in Grown-Up Check parental gate on external links.</span>
+          <span class="pg-welcome-pill" style="background:rgba(34,168,102,0.18);color:#116b3e;">🛡️ Parental Gate Enabled</span>
+        </button>
+        <button type="button" class="pg-welcome-card fieldops-card" id="welcomeFieldOpsBtn">
+          <span class="wc-icon">🛰️</span>
+          <strong>Field Ops Mode (Teens &amp; Adults)</strong>
+          <span>Dark satellite observatory theme, live global biosphere telemetry, real conservation science briefings, and faster tactical challenges.</span>
+          <span class="pg-welcome-pill" style="background:rgba(56,163,232,0.22);color:#7dd3fc;">📊 Live Telemetry &amp; Dossiers</span>
+        </button>
       </div>
     </div>
   </div>
@@ -1659,8 +1854,28 @@
       'use strict';
 
       /* =========================================================
-         WEB AUDIO SYNTHESIZER
+         HAPTIC FEEDBACK (ANDROID MOBILE TWA) & WEB AUDIO SYNTHESIZER
       ========================================================= */
+      const Haptics = (() => {
+        let enabled = true;
+        const canVibrate = () => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+        function buzz(pattern) {
+          if (!enabled || !canVibrate()) return;
+          try { navigator.vibrate(pattern); } catch (_) {}
+        }
+        return {
+          setEnabled(val) { enabled = !!val; },
+          isEnabled() { return enabled; },
+          toggle() { enabled = !enabled; if (enabled) buzz(15); return enabled; },
+          tap() { buzz(8); },
+          collect() { buzz(12); },
+          plant() { buzz(16); },
+          rescue() { buzz([16, 26, 24]); },
+          bump() { buzz(34); },
+          win() { buzz([20, 32, 20, 32, 48]); }
+        };
+      })();
+
       const AudioFX = (() => {
         let ctx = null;
         let muted = false;
@@ -1687,16 +1902,16 @@
         }
         return {
           toggle() { muted = !muted; if (!muted) this.click(); return muted; },
-          click() { tone(480, 0.06, 'triangle', 0.09, 0, 620); },
-          dispatch() { tone(520, 0.09, 'sine', 0.11, 0); tone(660, 0.14, 'sine', 0.11, 0.1); },
-          collect() { tone(587, 0.09, 'sine', 0.12, 0, 880); },
-          rescue() { tone(523, 0.11, 'triangle', 0.14, 0); tone(659, 0.11, 'triangle', 0.14, 0.08); tone(784, 0.16, 'triangle', 0.14, 0.16); },
-          plant() { tone(330, 0.11, 'sine', 0.12, 0, 520); },
-          rain() { tone(430, 0.07, 'sine', 0.07, 0, 310); tone(510, 0.07, 'sine', 0.07, 0.06, 350); },
-          wind() { tone(250, 0.15, 'triangle', 0.1, 0, 520); },
-          bump() { tone(180, 0.15, 'sawtooth', 0.07, 0, 115); },
-          win() { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.2, 'triangle', 0.13, i * 0.09)); },
-          fail() { tone(330, 0.16, 'sine', 0.11, 0, 240); tone(240, 0.22, 'sine', 0.11, 0.16, 195); }
+          click() { Haptics.tap(); tone(480, 0.06, 'triangle', 0.09, 0, 620); },
+          dispatch() { Haptics.collect(); tone(520, 0.09, 'sine', 0.11, 0); tone(660, 0.14, 'sine', 0.11, 0.1); },
+          collect() { Haptics.collect(); tone(587, 0.09, 'sine', 0.12, 0, 880); },
+          rescue() { Haptics.rescue(); tone(523, 0.11, 'triangle', 0.14, 0); tone(659, 0.11, 'triangle', 0.14, 0.08); tone(784, 0.16, 'triangle', 0.14, 0.16); },
+          plant() { Haptics.plant(); tone(330, 0.11, 'sine', 0.12, 0, 520); },
+          rain() { Haptics.plant(); tone(430, 0.07, 'sine', 0.07, 0, 310); tone(510, 0.07, 'sine', 0.07, 0.06, 350); },
+          wind() { Haptics.tap(); tone(250, 0.15, 'triangle', 0.1, 0, 520); },
+          bump() { Haptics.bump(); tone(180, 0.15, 'sawtooth', 0.07, 0, 115); },
+          win() { Haptics.win(); [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.2, 'triangle', 0.13, i * 0.09)); },
+          fail() { Haptics.bump(); tone(330, 0.16, 'sine', 0.11, 0, 240); tone(240, 0.22, 'sine', 0.11, 0.16, 195); }
         };
       })();
 
@@ -2618,11 +2833,53 @@
       };
 
       /* =========================================================
+         GUARDIAN RANKS & DAILY ECO-CHALLENGE
+      ========================================================= */
+      const GUARDIAN_RANKS = [
+        { min: 0, icon: '🌱', title: 'Eco-Scout' },
+        { min: 6, icon: '🐢', title: 'Reef & Forest Ranger' },
+        { min: 15, icon: '🛰️', title: 'Biosphere Defender' },
+        { min: 27, icon: '🌍', title: 'Climate Champion' },
+        { min: 42, icon: '🦅', title: 'Planetary Steward' },
+        { min: 60, icon: '🏆', title: 'Master Planet Guardian' }
+      ];
+
+      function getGuardianRank(stars) {
+        let cur = GUARDIAN_RANKS[0];
+        let next = GUARDIAN_RANKS[1] || null;
+        for (let i = 0; i < GUARDIAN_RANKS.length; i++) {
+          if (stars >= GUARDIAN_RANKS[i].min) {
+            cur = GUARDIAN_RANKS[i];
+            next = GUARDIAN_RANKS[i + 1] || null;
+          }
+        }
+        return { cur, next };
+      }
+
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getDailyChallenge() {
+        const key = getTodayKey();
+        let hash = 0;
+        for (let i = 0; i < key.length; i++) hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+        const mission = MISSIONS[Math.abs(hash) % MISSIONS.length];
+        const unlocked = getUnlockedLevel(mission.id);
+        const level = Math.min(unlocked, (Math.abs(hash >> 3) % 3) + 1);
+        return { key, mission, level, done: state.dailyDoneDate === key };
+      }
+
+      /* =========================================================
          STATE MANAGEMENT (PERSISTENT STORY + 3 LEVELS + CHARITY CHOICES)
       ========================================================= */
       const STORAGE_KEY = 'planet_guardians_campaign_v3';
       let state = {
         mode: 'fieldops',
+        onboarded: false,
+        haptics: true,
+        dailyDoneDate: null,
         completed: {},       // { missionId: { stars, quizDone, levels: { 1: s1, 2: s2, 3: s3 } } }
         charityChoices: {},  // { missionId: choiceId }
         planetLog: [],       // [{ tag, text }]
@@ -2659,19 +2916,25 @@
           if (raw) {
             const parsed = JSON.parse(raw);
             if (parsed && typeof parsed === 'object') {
+              const comp = normalizeCompleted(parsed.completed);
               state = {
                 mode: parsed.mode === 'explorer' ? 'explorer' : 'fieldops',
-                completed: normalizeCompleted(parsed.completed),
+                onboarded: parsed.onboarded === true || Object.keys(comp).length > 0,
+                haptics: parsed.haptics !== false,
+                dailyDoneDate: parsed.dailyDoneDate || null,
+                completed: comp,
                 charityChoices: parsed.charityChoices || {},
                 planetLog: Array.isArray(parsed.planetLog) && parsed.planetLog.length ? parsed.planetLog : getDefaultLog(),
                 trust: typeof parsed.trust === 'number' ? parsed.trust : 100,
                 celebrated: !!parsed.celebrated
               };
+              Haptics.setEnabled(state.haptics);
               return;
             }
           }
         } catch (_) {}
         state.planetLog = getDefaultLog();
+        Haptics.setEnabled(state.haptics);
       }
 
       function saveState() {
@@ -2738,8 +3001,10 @@
         commsBadge: document.getElementById('commsBadge'),
         statusAvatar: document.getElementById('statusAvatar'),
         chapterTag: document.getElementById('chapterTag'),
+        guardianRankPill: document.getElementById('guardianRankPill'),
         statusTitle: document.getElementById('statusTitle'),
         statusMessage: document.getElementById('statusMessage'),
+        dailyChallengeBtn: document.getElementById('dailyChallengeBtn'),
         openPlanetLogBtn: document.getElementById('openPlanetLogBtn'),
         celebrateBtn: document.getElementById('celebrateBtn'),
         liveBadge: document.getElementById('liveBadge'),
@@ -2759,10 +3024,17 @@
         mapPinsLayer: document.getElementById('mapPinsLayer'),
         mapRecoveryLayer: document.getElementById('mapRecoveryLayer'),
         missionsGrid: document.getElementById('missionsGrid'),
+        hapticsToggleBtn: document.getElementById('hapticsToggleBtn'),
         soundToggleBtn: document.getElementById('soundToggleBtn'),
         openGuideBtn: document.getElementById('openGuideBtn'),
         brandHome: document.getElementById('brandHome'),
         backToMapBtn: document.getElementById('backToMapBtn'),
+        pauseMissionBtn: document.getElementById('pauseMissionBtn'),
+        arenaPauseOverlay: document.getElementById('arenaPauseOverlay'),
+        pauseSubtitle: document.getElementById('pauseSubtitle'),
+        resumeMissionBtn: document.getElementById('resumeMissionBtn'),
+        pauseRestartBtn: document.getElementById('pauseRestartBtn'),
+        pauseExitBtn: document.getElementById('pauseExitBtn'),
         restartMissionBtn: document.getElementById('restartMissionBtn'),
         arenaLearnMoreBtn: document.getElementById('arenaLearnMoreBtn'),
         arenaMissionTitle: document.getElementById('arenaMissionTitle'),
@@ -2835,14 +3107,23 @@
 
         guideModal: document.getElementById('guideModal'),
         guideGrid: document.getElementById('guideGrid'),
+        openCertFromGuideBtn: document.getElementById('openCertFromGuideBtn'),
         resetProgressBtn: document.getElementById('resetProgressBtn'),
         celebrationModal: document.getElementById('celebrationModal'),
         celTitle: document.getElementById('celTitle'),
-        celBody: document.getElementById('celBody')
+        celRankBadge: document.getElementById('celRankBadge'),
+        celBody: document.getElementById('celBody'),
+        certNameInput: document.getElementById('certNameInput'),
+        downloadCertBtn: document.getElementById('downloadCertBtn'),
+        welcomeModal: document.getElementById('welcomeModal'),
+        welcomeExplorerBtn: document.getElementById('welcomeExplorerBtn'),
+        welcomeFieldOpsBtn: document.getElementById('welcomeFieldOpsBtn')
       };
 
       let selectedMission = null;
       let selectedLevel = 1;
+      let isDailyRun = false;
+      let paused = false;
       let activeCharityMission = null;
       let activeEngine = null;
       let rafId = null;
@@ -2919,6 +3200,17 @@
         el.planetHealthPct.textContent = `${health}%`;
         el.totalStars.textContent = `${stars} / ${MISSIONS.length * 9}`;
         el.communityTrustPill.textContent = `🤝 Partner Trust: ${state.trust}%`;
+
+        // Guardian Rank & Daily Challenge button
+        const rankInfo = getGuardianRank(stars);
+        el.guardianRankPill.textContent = `${rankInfo.cur.icon} Rank: ${rankInfo.cur.title}${rankInfo.next ? ` (${rankInfo.next.min - stars}★ to ${rankInfo.next.title})` : ' • Max'}`;
+        const daily = getDailyChallenge();
+        el.dailyChallengeBtn.textContent = daily.done
+          ? `✅ Daily Cleared (${daily.mission.icon})`
+          : `🎲 Daily: ${daily.mission.icon} Lv.${daily.level}`;
+        el.dailyChallengeBtn.title = `Today's Daily Biosphere Dispatch: ${exp ? daily.mission.explorerTitle : daily.mission.title} (Level ${daily.level})`;
+        el.hapticsToggleBtn.style.opacity = state.haptics ? '1' : '0.45';
+        el.hapticsToggleBtn.textContent = state.haptics ? '📳' : '📴';
 
         // Latest live planet update ticker
         const latest = state.planetLog[0] || getDefaultLog()[0];
@@ -3405,7 +3697,126 @@
         openModal(el.briefingModal);
       }
 
+      function setPaused(flag, reason = 'Take a breather — your ecosystem timer is safely paused.') {
+        paused = !!flag;
+        el.arenaPauseOverlay.classList.toggle('open', paused);
+        el.pauseSubtitle.textContent = reason;
+        el.pauseMissionBtn.textContent = paused ? '▶️ Resume' : '⏸️ Pause';
+        if (!paused) lastTs = performance.now();
+      }
+
+      function openCelebrationModal() {
+        const stars = getTotalStars();
+        const doneCount = Object.keys(state.completed).length;
+        const { cur } = getGuardianRank(stars);
+        el.celRankBadge.textContent = `${cur.icon} Rank: ${cur.title} • ⭐ ${stars} / ${MISSIONS.length * 9}`;
+        if (doneCount === MISSIONS.length) {
+          el.celTitle.textContent = isExplorer() ? 'Official Planet Guardian!' : 'Living Earth Network Restored!';
+          el.celBody.textContent = isExplorer()
+            ? 'You partnered with all 8 eco-charities on every continent and restored every single ecosystem — from Pacific coral reefs to the Amazon, Arctic, Savanna, Mangroves, Alpine Green Cities, Rockies Beaver Wetlands, and Antarctica!'
+            : 'All 8 interconnected planetary biomes across every continent are thriving at 100% biosphere resilience. Challenge Levels 2 & 3 across every biome or download your certificate below!';
+        } else {
+          el.celTitle.textContent = 'Planet Guardian Progress Certificate';
+          el.celBody.textContent = `You have restored ${doneCount} of ${MISSIONS.length} global biomes and earned ${stars} of ${MISSIONS.length * 9} stars so far. Download a certificate for your current rank anytime — or restore all 8 biomes for Master Guardian status!`;
+        }
+        openModal(el.celebrationModal);
+      }
+
+      function downloadGuardianCertificate() {
+        const c = document.createElement('canvas');
+        c.width = 1200; c.height = 850;
+        const ctx = c.getContext('2d');
+        const stars = getTotalStars();
+        const doneCount = Object.keys(state.completed).length;
+        const { cur } = getGuardianRank(stars);
+        const name = (el.certNameInput.value || '').trim() || 'Planet Guardian';
+        const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Background gradient
+        const bg = ctx.createLinearGradient(0, 0, 1200, 850);
+        bg.addColorStop(0, '#071726');
+        bg.addColorStop(0.5, '#0d2a42');
+        bg.addColorStop(1, '#082032');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 850);
+
+        // Soft glowing aura
+        const glow = ctx.createRadialGradient(600, 320, 40, 600, 320, 480);
+        glow.addColorStop(0, 'rgba(46, 196, 166, 0.22)');
+        glow.addColorStop(1, 'rgba(46, 196, 166, 0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, 1200, 850);
+
+        // Ornamental double border
+        ctx.strokeStyle = '#2ec4a6'; ctx.lineWidth = 6;
+        drawRoundedRect(ctx, 34, 34, 1132, 782, 26); ctx.stroke();
+        ctx.strokeStyle = 'rgba(250, 204, 21, 0.65)'; ctx.lineWidth = 2;
+        drawRoundedRect(ctx, 50, 50, 1100, 750, 18); ctx.stroke();
+
+        // Top Crest
+        ctx.textAlign = 'center';
+        ctx.font = '700 22px system-ui, sans-serif';
+        ctx.fillStyle = '#5eead4';
+        ctx.fillText('PLANET GUARDIANS • LIVING EARTH CAMPAIGN', 600, 118);
+
+        ctx.font = '800 52px system-ui, sans-serif';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('Certificate of Conservation', 600, 188);
+
+        ctx.font = '600 22px system-ui, sans-serif';
+        ctx.fillStyle = '#9bb7ca';
+        ctx.fillText('PROUDLY PRESENTED TO', 600, 248);
+
+        // Guardian Name Banner
+        ctx.font = '800 60px system-ui, sans-serif';
+        ctx.fillStyle = '#fde047';
+        ctx.fillText(name, 600, 324);
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(280, 346); ctx.lineTo(920, 346); ctx.stroke();
+
+        // Rank & Achievement Copy
+        ctx.font = '700 30px system-ui, sans-serif';
+        ctx.fillStyle = '#5eead4';
+        ctx.fillText(`${cur.icon}  Official Rank: ${cur.title}`, 600, 408);
+
+        ctx.font = '500 22px system-ui, sans-serif';
+        ctx.fillStyle = '#d9ecf8';
+        ctx.fillText('For protecting fragile ecosystems, partnering with global eco-charities,', 600, 462);
+        ctx.fillText('and championing real-world biodiversity across Earth’s continents.', 600, 496);
+
+        // 3 Stat Badges
+        const stats = [
+          { num: `${doneCount} / ${MISSIONS.length}`, lbl: 'GLOBAL BIOMES RESTORED' },
+          { num: `${stars} / ${MISSIONS.length * 9} ★`, lbl: 'CAMPAIGN STARS EARNED' },
+          { num: `${getPlanetHealth()}%`, lbl: 'BIOSPHERE HEALTH' }
+        ];
+        stats.forEach((st, idx) => {
+          const bx = 175 + idx * 290;
+          ctx.fillStyle = 'rgba(18, 44, 66, 0.9)';
+          ctx.strokeStyle = '#376184'; ctx.lineWidth = 2;
+          drawRoundedRect(ctx, bx, 545, 260, 114, 16); ctx.fill(); ctx.stroke();
+          ctx.font = '800 34px system-ui, sans-serif'; ctx.fillStyle = '#ffffff';
+          ctx.fillText(st.num, bx + 130, 598);
+          ctx.font = '700 13px system-ui, sans-serif'; ctx.fillStyle = '#5eead4';
+          ctx.fillText(st.lbl, bx + 130, 632);
+        });
+
+        // Biome Emoji Ribbon + Date Footer
+        ctx.font = '32px system-ui, sans-serif';
+        ctx.fillText('🐢  🌳  🐻‍❄️  🐘  🌿  🦌  🦫  🐧', 600, 720);
+        ctx.font = '600 17px system-ui, sans-serif';
+        ctx.fillStyle = '#9bb7ca';
+        ctx.fillText(`Awarded ${today}  •  andyherring73-cmyk.github.io/Planet-Guardians`, 600, 768);
+
+        const link = document.createElement('a');
+        link.download = `Planet-Guardians-Certificate-${name.replace(/[^a-z0-9]+/gi, '-')}.png`;
+        link.href = c.toDataURL('image/png');
+        link.click();
+        AudioFX.rescue();
+      }
+
       function stopActiveGame() {
+        paused = false;
+        el.arenaPauseOverlay.classList.remove('open');
+        el.pauseMissionBtn.textContent = '⏸️ Pause';
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         if (activeEngine && activeEngine.destroy) activeEngine.destroy();
         activeEngine = null;
@@ -3421,11 +3832,7 @@
           state.celebrated = true;
           saveState();
           AudioFX.win();
-          el.celTitle.textContent = isExplorer() ? 'Official Planet Guardian!' : 'Living Earth Network Restored!';
-          el.celBody.textContent = isExplorer()
-            ? 'You partnered with all 8 eco-charities on every continent and restored every single ecosystem — from Pacific coral reefs to the Amazon, Arctic, Savanna, Mangroves, Alpine Green Cities, Rockies Beaver Wetlands, and Antarctica!'
-            : 'All 8 interconnected planetary biomes across every continent are thriving at 100% biosphere resilience. Challenge Levels 2 & 3 across every biome or explore any Threatened Species dossier!';
-          openModal(el.celebrationModal);
+          openCelebrationModal();
           return;
         }
 
@@ -3440,20 +3847,21 @@
         }
       }
 
-      function startMission(mission, level = 1) {
+      function startMission(mission, level = 1, dailyMode = false) {
         closeModal(el.briefingModal);
         closeModal(el.charityModal);
         closeModal(el.resultModal);
         stopActiveGame();
         selectedMission = mission;
         selectedLevel = Math.max(1, Math.min(3, level || 1));
+        isDailyRun = !!dailyMode;
         const tierMeta = LEVEL_TIERS[selectedLevel];
         const exp = isExplorer();
         const perkId = state.charityChoices[mission.id] || null;
 
         el.mapView.classList.add('hidden');
         el.gameArena.classList.add('active');
-        el.arenaMissionTitle.textContent = `${mission.icon} ${exp ? mission.explorerTitle : mission.title}`;
+        el.arenaMissionTitle.textContent = `${isDailyRun ? '🎲 Daily: ' : ''}${mission.icon} ${exp ? mission.explorerTitle : mission.title}`;
         el.arenaMissionGoal.textContent = `${tierMeta.badge} ${tierMeta.name}: ${tierMeta.subtitle} • ${mission.region} • ${exp ? 'Explorer' : 'Field Ops'}`;
         el.arenaTipText.textContent = exp ? mission.explorerTip : mission.fieldOpsTip;
         el.arenaTools.innerHTML = '';
@@ -3494,7 +3902,7 @@
           lastTs = ts;
           if (!activeEngine) return;
           const modalOpen = el.learnMoreModal.classList.contains('open') || el.guideModal.classList.contains('open') || el.logModal.classList.contains('open');
-          if (!modalOpen) activeEngine.update(dt);
+          if (!modalOpen && !paused) activeEngine.update(dt);
           activeEngine.draw(el.canvas.getContext('2d'));
           rafId = requestAnimationFrame(loop);
         }
@@ -3518,7 +3926,11 @@
             quizDone: !!prev.quizDone,
             levels: prevLevels
           };
-          if (firstTime) {
+          const daily = getDailyChallenge();
+          if (isDailyRun && daily.mission.id === mission.id && state.dailyDoneDate !== daily.key) {
+            state.dailyDoneDate = daily.key;
+            addPlanetLog('DAILY CHALLENGE ✅', `Completed today’s Daily Biosphere Dispatch in ${mission.title} (Level ${level})!`);
+          } else if (firstTime) {
             addPlanetLog(`BIOME RESTORED (${getPlanetHealth()}%)`, mission.planetRipple);
           } else if (firstTimeThisLevel && level === 3) {
             addPlanetLog(`MASTER GUARDIAN 🏆`, `Mastered Level 3 in ${mission.title} (${mission.region})!`);
@@ -5677,21 +6089,44 @@
 
       el.backToMapBtn.addEventListener('click', () => { AudioFX.click(); showMapView(false); });
       el.brandHome.addEventListener('click', () => { AudioFX.click(); showMapView(false); });
-      el.restartMissionBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission, selectedLevel); });
-      el.resultReplayBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission, selectedLevel); });
+      el.pauseMissionBtn.addEventListener('click', () => { if (!activeEngine) return; AudioFX.click(); setPaused(!paused); });
+      el.resumeMissionBtn.addEventListener('click', () => { AudioFX.click(); setPaused(false); });
+      el.pauseRestartBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission, selectedLevel, isDailyRun); });
+      el.pauseExitBtn.addEventListener('click', () => { AudioFX.click(); showMapView(false); });
+      el.restartMissionBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission, selectedLevel, isDailyRun); });
+      el.resultReplayBtn.addEventListener('click', () => { AudioFX.click(); if (selectedMission) startMission(selectedMission, selectedLevel, isDailyRun); });
       el.resultMapBtn.addEventListener('click', () => {
         AudioFX.click();
         closeModal(el.resultModal);
         showMapView(true); // Automatically delivers the next partner charity's outreach dispatch!
       });
 
+      el.dailyChallengeBtn.addEventListener('click', () => {
+        AudioFX.dispatch();
+        const daily = getDailyChallenge();
+        startMission(daily.mission, daily.level, true);
+      });
+
       el.openGuideBtn.addEventListener('click', () => { AudioFX.click(); renderFieldGuide(); openModal(el.guideModal); });
-      el.celebrateBtn.addEventListener('click', () => { AudioFX.win(); openModal(el.celebrationModal); });
+      el.openCertFromGuideBtn.addEventListener('click', () => {
+        AudioFX.click();
+        closeModal(el.guideModal);
+        openCelebrationModal();
+      });
+      el.celebrateBtn.addEventListener('click', () => { AudioFX.win(); openCelebrationModal(); });
+      el.downloadCertBtn.addEventListener('click', () => downloadGuardianCertificate());
+
+      el.hapticsToggleBtn.addEventListener('click', () => {
+        state.haptics = Haptics.toggle();
+        saveState();
+        renderHUD();
+      });
       el.soundToggleBtn.addEventListener('click', () => { el.soundToggleBtn.textContent = AudioFX.toggle() ? '🔇' : '🔊'; });
       el.resetProgressBtn.addEventListener('click', () => {
         AudioFX.click();
         state.completed = {};
         state.charityChoices = {};
+        state.dailyDoneDate = null;
         state.planetLog = getDefaultLog();
         state.trust = 100;
         state.celebrated = false;
@@ -5699,6 +6134,15 @@
         refreshHomeUI();
         renderFieldGuide();
       });
+
+      function completeWelcome(chosenMode) {
+        AudioFX.rescue();
+        state.onboarded = true;
+        closeModal(el.welcomeModal);
+        applyMode(chosenMode);
+      }
+      el.welcomeExplorerBtn.addEventListener('click', () => completeWelcome('explorer'));
+      el.welcomeFieldOpsBtn.addEventListener('click', () => completeWelcome('fieldops'));
 
       function openParentalGate(url, title) {
         const modal = document.getElementById('parentGateModal');
@@ -5746,15 +6190,30 @@
         openModal(modal);
       }
 
-      // Close topmost open modal on Escape key
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          const openModals = Array.from(document.querySelectorAll('.pg-modal-backdrop.open'));
-          if (openModals.length) closeModal(openModals[openModals.length - 1]);
+      // Auto-pause active mission when player switches tabs, receives a call, or locks phone
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && activeEngine && !paused) {
+          setPaused(true, 'Paused automatically while you were away. Ready to continue?');
         }
       });
 
-      // Register online-first Service Worker when served over HTTP/HTTPS (PWA & Google Play TWA)
+      // Escape closes topmost modal (or toggles pause in arena); P toggles pause in arena
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        const openModals = Array.from(document.querySelectorAll('.pg-modal-backdrop.open'));
+        if (e.key === 'Escape') {
+          if (openModals.length) {
+            const top = openModals[openModals.length - 1];
+            if (top.id !== 'welcomeModal') closeModal(top);
+          } else if (activeEngine) {
+            setPaused(!paused);
+          }
+        } else if ((e.key === 'p' || e.key === 'P') && activeEngine && !openModals.length) {
+          setPaused(!paused);
+        }
+      });
+
+      // Register Network-First Service Worker with Offline Play Fallback (PWA & Google Play TWA)
       if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -5763,6 +6222,9 @@
 
       loadState();
       applyMode(state.mode);
+      if (!state.onboarded) {
+        openModal(el.welcomeModal);
+      }
     })();
   </script>
 </body>
